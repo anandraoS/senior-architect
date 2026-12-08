@@ -1,0 +1,4 @@
+# Shell scripts must keep LF line endings on every platform (a CRLF checkout breaks bash with "\r: command not found",
+# and breaks the init script that runs inside the postgres container).
+*.sh text eol=lf
+compose.yaml text eol=lf
