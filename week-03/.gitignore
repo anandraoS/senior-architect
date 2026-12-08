@@ -1,0 +1,10 @@
+.run/
+target/
+.env
+*.hprof
+*.jfr
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store

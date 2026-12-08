@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PocketBank (Week 03) - single-module Maven build.
+  GENERATED / NOT EXECUTED: nothing here was resolved, compiled or run on the generation machine.
+  Spring Boot 4.0.0 is the pinned release for this curriculum. The Boot 4.0.0 starter names used below
+  (spring-boot-starter-webmvc, spring-boot-starter-jdbc, spring-boot-starter-data-jpa, spring-boot-starter-actuator)
+  are UNVERIFIED: check C-01 in docs/17-VERIFICATION.md first. No Maven Wrapper is committed.
+  PostgreSQL driver and HikariCP versions are managed by the Boot parent (HikariCP arrives through the JDBC starter).
+  JPA (Hibernate) is only the comparison adapter (pocketbank.persistence=jpa); it is on the class path in every mode.
+  The tests need the real PostgreSQL started by scripts/db-up.sh (never H2).
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.senior</groupId>
+    <artifactId>pocketbank</artifactId>
+    <version>1.0.0</version>
+    <name>pocketbank</name>
+    <description>Week 03 - PocketBank transfer and ledger laboratory (fictional retail bank, simulated money)</description>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Boot 4.0.0 starter names: UNVERIFIED (check C-01). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <!--
+          Plain MongoDB synchronous driver (no Spring Data MongoDB, no Boot Mongo starter). The version is expected to be managed
+          by the Boot BOM: UNVERIFIED (check C-14). If the BOM does not manage it, pin a version here.
+        -->
+        <dependency>
+            <groupId>org.mongodb</groupId>
+            <artifactId>mongodb-driver-sync</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>pocketbank</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Explicit: lab/Cli, lab/LoadGenerator and lab/TransferClient also have a main method. -->
+                    <mainClass>com.senior.pocketbank.PocketBankApplication</mainClass>
+                </configuration>
+                <executions>
+                    <execution>
+                        <!-- Same id as the parent's execution, so this merges with it instead of adding a second 'default'. -->
+                        <id>repackage</id>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!--
+                      One forked JVM, test classes strictly one after another: the tests share one PostgreSQL schema and
+                      reset the fixture before each test, so parallel execution would corrupt them.
+                    -->
+                    <forkCount>1</forkCount>
+                    <reuseForks>true</reuseForks>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

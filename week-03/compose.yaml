@@ -1,0 +1,112 @@
+# PocketBank (Week 03) - PostgreSQL 16 for the lab, plus an OPTIONAL single-node MongoDB 7 replica set (profile "mongo").
+#
+# Start it through the scripts, never with a bare 'docker compose up':
+#   bash scripts/db-up.sh            PostgreSQL only
+#   bash scripts/db-up.sh --mongo    PostgreSQL and MongoDB (generates the Mongo secrets first)
+# The scripts generate every secret (one set per run, kept in .run/, mode 600) and export them as PB_DB_ADMIN_PASSWORD,
+# PB_DB_PASSWORD, PB_MONGO_ROOT_PASSWORD and PB_MONGO_KEYFILE_CONTENT. This file refuses to start without them (the ':?' form),
+# so a secret can never be defaulted to a literal in a committed file.
+#
+# NOTE on the ':?' form and profiles (UNVERIFIED): Compose interpolates the whole file, also services of an inactive profile, so
+# scripts/lib.sh (function dc) exports a non-secret placeholder for the two Mongo variables when no real value exists. The mongo
+# service is never started without its profile, and db-up.sh --mongo generates real values before it starts it.
+#
+# Security notes
+#  - Loopback only: both database ports are published on 127.0.0.1 and nowhere else.
+#  - Secrets are generated per run and are only handed to the containers through environment variables. Anyone who can run
+#    'docker inspect pocketbank-w03-db' (or '-mongo') on this machine can read them (container environment is not secret storage).
+#    That is acceptable for a local laboratory and wrong for production (use a secret store, see docs/adr/ADR-015).
+#  - Every script in scripts/ addresses this stack with '-p pocketbank-w03' or the container names pocketbank-w03-db and
+#    pocketbank-w03-mongo only. Nothing here prunes, removes or stops any other container, image, network or volume.
+name: pocketbank-w03
+
+services:
+  db:
+    build:
+      context: ./db/init
+    container_name: pocketbank-w03-db
+    restart: "no"
+    ports:
+      - "127.0.0.1:20302:5432"
+    environment:
+      POSTGRES_DB: pocketbank
+      POSTGRES_USER: pocketbank_admin
+      POSTGRES_PASSWORD: "${PB_DB_ADMIN_PASSWORD:?run scripts/db-up.sh}"
+      # Read by db/init/10-roles-and-schemas.sh (first start with an empty volume) to set the application role's password, and
+      # by the psql wrapper in scripts/lib.sh (dc_exec_psql), which runs 'sh -c' INSIDE this container and sets PGPASSWORD from
+      # this variable there, so no password is put on a host command line and the host never has to export PGPASSWORD.
+      PB_DB_PASSWORD: "${PB_DB_PASSWORD:?run scripts/db-up.sh}"
+    volumes:
+      - pocketbank-w03-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1 forces a TCP check: during first-start initialisation the server only listens on a unix socket, so a
+      # socket-based pg_isready would report healthy before the init script has run.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U pocketbank_admin -d pocketbank"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    mem_limit: 512m
+    shm_size: 128m
+    command:
+      - postgres
+      - -c
+      # The PostgreSQL default is 1s. 500ms makes the controlled deadlock of scenario S03-06 finish quickly (check C-07).
+      - deadlock_timeout=500ms
+      - -c
+      - max_connections=100
+      - -c
+      # Logs a line for every lock wait longer than deadlock_timeout: evidence for the lock scenarios (S03-06, S03-10).
+      - log_lock_waits=on
+
+  mongo:
+    # mongo:7 is a multi-architecture image. The single-node replica set exists because MongoDB
+    # multi-document transactions require a replica set. Nothing here claims that MongoDB lacks ACID.
+    # Only started with the profile: docker compose --profile mongo up -d   (scripts/db-up.sh --mongo does exactly that).
+    profiles: ["mongo"]
+    build:
+      context: ./db/mongo
+    container_name: pocketbank-w03-mongo
+    restart: "no"
+    ports:
+      - "127.0.0.1:20303:27017"
+    environment:
+      # The image creates this root user on the first start with an empty data volume (needs MONGO_INITDB_* both set).
+      MONGO_INITDB_ROOT_USERNAME: pb_mongo_admin
+      MONGO_INITDB_ROOT_PASSWORD: "${PB_MONGO_ROOT_PASSWORD:?run scripts/db-up.sh --mongo}"
+      # The replica-set keyfile content (random base64, generated per run). It is only a variable here; the command below
+      # writes it to a file INSIDE the container, because mongod insists on a keyfile with mode 400 owned by mongodb.
+      PB_MONGO_KEYFILE_CONTENT: "${PB_MONGO_KEYFILE_CONTENT:?run scripts/db-up.sh --mongo}"
+    volumes:
+      - pocketbank-w03-mongodata:/data/db
+    # The command runs as root (the image's default user), in four steps joined by '&&':
+    #   1. write the keyfile content to /tmp/keyfile ('$$' is Compose's escape: the shell inside the container expands it);
+    #   2. chmod 400: mongod refuses a keyfile that group or others can read;
+    #   3. chown mongodb:mongodb: the server process runs as that user after the entrypoint drops privileges;
+    #   4. exec the image's own entrypoint script with the real server command. The entrypoint creates the root user on the first
+    #      start using a TEMPORARY server that (UNVERIFIED: depends on the image's entrypoint) runs without the replica set and
+    #      without authentication on 127.0.0.1, then restarts mongod with the arguments given here.
+    # rs.initiate is NOT done by an initdb script: those scripts run on that temporary server, which is not a replica-set member.
+    # The health check below runs rs.initiate once (when the set is not initiated yet) and then reports PRIMARY.
+    command:
+      - sh
+      - -c
+      - |
+        printf '%s' "$$PB_MONGO_KEYFILE_CONTENT" > /tmp/keyfile && chmod 400 /tmp/keyfile && chown mongodb:mongodb /tmp/keyfile && exec docker-entrypoint.sh mongod --replSet rs0 --keyFile /tmp/keyfile --bind_ip_all
+    healthcheck:
+      # Exit status 0 only when this node is PRIMARY of rs0. The script authenticates from JavaScript with the root password read from
+      # THIS container's environment (process.env), so the password is on no command line (host or container), and it initiates the
+      # replica set when it is not initiated yet. Until the root user exists (first start) the login fails and the container simply
+      # stays "starting" or "unhealthy" for a few checks.
+      test: ["CMD-SHELL", "sh /pb-mongo/init-replset.sh"]
+      interval: 5s
+      timeout: 20s
+      retries: 30
+      start_period: 15s
+    mem_limit: 1g
+
+volumes:
+  pocketbank-w03-pgdata:
+    name: pocketbank-w03-pgdata
+  pocketbank-w03-mongodata:
+    name: pocketbank-w03-mongodata
