@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  PayPlay (Week 05) - single-module Maven build.
+  GENERATED / NOT EXECUTED: nothing here was resolved, compiled or run on the generation machine.
+  Spring Boot 4.0.0 is the pinned release for this curriculum. The Boot 4.0.0 starter names used below
+  (spring-boot-starter-webmvc, spring-boot-starter-actuator, spring-boot-starter-test) are UNVERIFIED: check C-01 in
+  docs/17-VERIFICATION.md first. No Maven Wrapper is committed. No database, no extra library: the payment providers
+  are in-process simulators and the lab Cli uses JDK classes only.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.senior</groupId>
+    <artifactId>payplay</artifactId>
+    <version>1.0.0</version>
+    <name>payplay</name>
+    <description>Week 05 - PayPlay simulated payment gateway: design patterns laboratory (fictional shop, simulated providers)</description>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Boot 4.0.0 starter names: UNVERIFIED (check C-01). -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>payplay</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <!-- Explicit: com.senior.payplay.lab.Cli also has a main method. -->
+                    <mainClass>com.senior.payplay.PayPlayApplication</mainClass>
+                </configuration>
+                <executions>
+                    <execution>
+                        <!-- Same id as the parent's execution, so this merges with it instead of adding a second 'default'. -->
+                        <id>repackage</id>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!--
+                      One forked JVM, test classes strictly one after another: the Spring tests share one in-memory
+                      gateway and reset it before each test, so parallel execution would corrupt them.
+                    -->
+                    <forkCount>1</forkCount>
+                    <reuseForks>true</reuseForks>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
