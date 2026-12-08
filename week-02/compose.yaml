@@ -1,0 +1,59 @@
+# PhoneRush (Week 02) - PostgreSQL 16 for the lab.
+#
+# Start it through the script, never with a bare 'docker compose up':   bash scripts/db-up.sh
+# The script generates the two database passwords (one per run, kept in .run/, mode 600) and exports them as
+# PHONERUSH_DB_ADMIN_PASSWORD and PHONERUSH_DB_PASSWORD. This file refuses to start without them (the ':?' form), so a
+# password can never be defaulted to a literal in a committed file.
+#
+# Security notes
+#  - Loopback only: the database port is published on 127.0.0.1 and nowhere else.
+#  - Passwords are generated per run and are only handed to the container through environment variables. Anyone who can
+#    run 'docker inspect phonerush-w02-db' on this machine can read them (container environment is not secret storage).
+#    That is acceptable for a local laboratory and wrong for production (use a secret store, see docs/adr/014).
+#  - Every script in scripts/ addresses this stack with '-p phonerush-w02' or the container name phonerush-w02-db only.
+#    Nothing here prunes, removes or stops any other container, image, network or volume.
+name: phonerush-w02
+
+services:
+  db:
+    # db/Dockerfile uses the multi-architecture postgres:16 base image.
+    build: ./db
+    image: phonerush-w02-postgres:16
+    container_name: phonerush-w02-db
+    restart: "no"
+    ports:
+      - "127.0.0.1:20202:5432"
+    environment:
+      POSTGRES_DB: phonerush
+      POSTGRES_USER: phonerush_admin
+      POSTGRES_PASSWORD: "${PHONERUSH_DB_ADMIN_PASSWORD:?run scripts/db-up.sh}"
+      # Read by db/init/10-roles-and-schemas.sh (first start with an empty volume) to set the application role's password, and
+      # by the psql wrapper in scripts/lib.sh (dc_exec_psql), which runs 'sh -c' INSIDE this container and sets PGPASSWORD from
+      # this variable there, so no password is put on a host command line and the host never has to export PGPASSWORD.
+      PHONERUSH_DB_PASSWORD: "${PHONERUSH_DB_PASSWORD:?run scripts/db-up.sh}"
+    volumes:
+      - phonerush-w02-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1 forces a TCP check: during first-start initialisation the server only listens on a unix socket, so a
+      # socket-based pg_isready would report healthy before the init script has run.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U phonerush_admin -d phonerush"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    mem_limit: 512m
+    shm_size: 128m
+    command:
+      - postgres
+      - -c
+      - max_connections=100
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - log_min_duration_statement=250
+      - -c
+      - track_activity_query_size=2048
+
+volumes:
+  phonerush-w02-pgdata:
+    name: phonerush-w02-pgdata
