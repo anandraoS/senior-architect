@@ -1,0 +1,53 @@
+# PocketBank Architecture Lab (Week 06) - PostgreSQL 16 for the four jdbc adapters (one database, four schemas).
+#
+# Start it through the scripts, never with a bare 'docker compose up':
+#   bash scripts/db-up.sh            start (generates the passwords on the first run)
+#   bash scripts/db-down.sh          stop and remove the container, keep the data volume
+#   bash scripts/db-down.sh --volumes   also remove the data volume (all lab data is lost)
+# The scripts generate every secret (48 hex characters each, kept in .run/, mode 600) and export them as PB_DB_ADMIN_PASSWORD and
+# PB_DB_PASSWORD. This file refuses to start without them (the ':?' form), so a secret can never be defaulted to a literal in a
+# committed file.
+#
+# Security notes
+#  - Loopback only: the database port is published on 127.0.0.1 and nowhere else (20605, rule 20000 + week*100 + n).
+#  - Secrets are generated per lab and are only handed to the container through environment variables. Anyone who can run
+#    'docker inspect pocketbank-w06-db' on this machine can read them (container environment is not secret storage). That is
+#    acceptable for a local laboratory and wrong for production (use a secret store, see docs/adr/ADR-014).
+#  - The container superuser pocketbank_admin is used by the image and the init script only; no application ever uses it.
+#    The applications connect as pocketbank_app (not a superuser), which owns the four schemas.
+#  - Every script in scripts/ addresses this stack with '-p pocketbank-w06' or the container name pocketbank-w06-db only. Nothing
+#    here prunes, removes or stops any other container, image, network or volume.
+name: pocketbank-w06
+
+services:
+  db:
+    build:
+      context: ./db/init
+    container_name: pocketbank-w06-db
+    restart: "no"
+    ports:
+      - "127.0.0.1:20605:5432"
+    environment:
+      POSTGRES_DB: pocketbank
+      POSTGRES_USER: pocketbank_admin
+      POSTGRES_PASSWORD: "${PB_DB_ADMIN_PASSWORD:?run scripts/db-up.sh}"
+      # Read by db/init/10-roles-and-schemas.sh (first start with an empty volume) to set the application role's password, and by the
+      # login check in scripts/db-up.sh, which runs 'sh -c' INSIDE this container and sets PGPASSWORD from this variable there, so
+      # no password is put on a host command line.
+      PB_DB_PASSWORD: "${PB_DB_PASSWORD:?run scripts/db-up.sh}"
+    volumes:
+      - pocketbank-w06-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1 forces a TCP check: during first-start initialisation the server only listens on a unix socket, so a
+      # socket-based pg_isready would report healthy before the init script has run.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U pocketbank_admin -d pocketbank"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+    mem_limit: 512m
+    shm_size: 128m
+
+volumes:
+  pocketbank-w06-pgdata:
+    name: pocketbank-w06-pgdata
