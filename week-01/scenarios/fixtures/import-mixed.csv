@@ -1,0 +1,12 @@
+sku,title,author,genre,year,priceMinor,ratingTenths
+FX-001,Lighthouse Almanac,Mara Quill,SCIENCE,2019,2499,44
+FX-002,Paper Kingdoms,Tomas Reeve,fantasy,2021,1899,38
+FX-003,"Atlas of Ash, Salt and Glass",Ines Moreau,HISTORY,2015,3299,47
+FX-004,Night Trains to Nowhere,Lev Okafor,MYSTERY,2008,1599,41
+FX-001,Duplicate Within File,Mara Quill,SCIENCE,2019,2499,44
+BN-000001,Duplicate Of Seed Book,Ada Archer,FICTION,2000,1000,30
+FX-005,Unknown Genre Book,Ravi Stone,POETRY,2012,1200,30
+FX-006,Rating Too High,Ravi Stone,FICTION,2012,1200,60
+FX-007,Only Six Fields,Ravi Stone,FICTION,2012,1200
+FX-008,Year Out Of Range,Ravi Stone,FICTION,1200,1200,30
+
