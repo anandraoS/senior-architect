@@ -1,0 +1,7 @@
+# Keep shell scripts and sources on LF so they run on macOS and Linux even when checked out on Windows.
+*.sh text eol=lf
+*.properties text eol=lf
+*.java text eol=lf
+*.md text eol=lf
+*.xml text eol=lf
+env.example text eol=lf
