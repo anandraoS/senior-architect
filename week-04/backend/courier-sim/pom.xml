@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  courier-sim: the slow downstream (port 20405) as a plain JDK com.sun.net.httpserver.HttpServer on a virtual-thread executor.
+  No Spring, no third-party dependency: started with  java -cp backend/courier-sim/target/classes com.senior.parcelpath.courier.CourierSimMain
+  GENERATED / NOT EXECUTED.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.senior</groupId>
+        <artifactId>parcelpath</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>courier-sim</artifactId>
+    <name>courier-sim</name>
+    <description>ParcelPath courier ETA simulator with a configurable delay (lab tool, loopback only)</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

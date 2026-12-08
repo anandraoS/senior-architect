@@ -1,0 +1,13 @@
+{
+  "name": "partner-v1-history",
+  "description": "Fields the v1 partner system reads from GET /api/v1/parcels/{id}/history. items[].field is checked in every element (an empty page passes). nextCursor is a string, or JSON null on the last page, but the property must be present. Extra properties are tolerated.",
+  "required": {
+    "parcelId": "string",
+    "items": "array",
+    "items[].seq": "integer",
+    "items[].status": "string",
+    "items[].occurredAt": "string",
+    "nextCursor": "nullable-string",
+    "limit": "integer"
+  }
+}

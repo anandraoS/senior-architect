@@ -1,0 +1,16 @@
+{
+  "name": "partner-v1-tracking",
+  "description": "Fields the v1 partner system reads from GET /api/v1/parcels/{id}/tracking. Tolerant reader: properties not listed here (the v1.1 additions and anything added later) are ignored. Never rename, retype or remove a listed field.",
+  "required": {
+    "parcelId": "string",
+    "status": "string",
+    "origin": "string",
+    "destination": "string",
+    "eventCount": "integer",
+    "lastEvent": "object",
+    "lastEvent.seq": "integer",
+    "lastEvent.status": "string",
+    "lastEvent.location": "string",
+    "lastEvent.occurredAt": "string"
+  }
+}

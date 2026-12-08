@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ParcelPath (Week 04) - Maven multi-module parent (aggregator).
+  GENERATED / NOT EXECUTED: nothing here was resolved, compiled or run on the generation machine.
+  Spring Boot 4.0.0 is the pinned release for this curriculum; the Boot 4.0.0 starter names used by the modules
+  (spring-boot-starter-webmvc, spring-boot-starter-webflux, spring-boot-starter-actuator) are UNVERIFIED: check C-01
+  in docs/17-VERIFICATION.md first. No Maven Wrapper is committed.
+  gRPC: grpc-java 1.71.0 with protobuf-java 3.25.5 and the io.github.ascopes protobuf-maven-plugin (the plugin version
+  and its protoc / protoc-gen-grpc-java resolution for macOS arm64 are UNVERIFIED: check C-02). If that plugin cannot be
+  resolved, the documented fallback is the org.xolstice.maven.plugins:protobuf-maven-plugin with os-maven-plugin (see
+  docs/17-VERIFICATION.md check C-02); the proto file does not change.
+  No database, no container: every module builds and tests with JDK 21 and Maven only.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.0.0</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.senior</groupId>
+    <artifactId>parcelpath</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>parcelpath</name>
+    <description>Week 04 - ParcelPath parcel tracking API laboratory (fictional courier company): REST, gRPC, TLS, deadlines, contracts</description>
+
+    <modules>
+        <module>backend/core</module>
+        <module>backend/grpc-contract</module>
+        <module>backend/tracking-mvc</module>
+        <module>backend/tracking-reactive</module>
+        <module>backend/courier-sim</module>
+        <module>backend/lab-tools</module>
+    </modules>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- UNVERIFIED versions (check C-02): grpc-java and protobuf must match (grpc-java 1.71.0 builds against protobuf-java 3.25.5). -->
+        <grpc.version>1.71.0</grpc.version>
+        <protobuf.version>3.25.5</protobuf.version>
+        <protobuf.maven.plugin.version>3.3.0</protobuf.maven.plugin.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>io.grpc</groupId>
+                <artifactId>grpc-bom</artifactId>
+                <version>${grpc.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>com.google.protobuf</groupId>
+                <artifactId>protobuf-java</artifactId>
+                <version>${protobuf.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.senior</groupId>
+                <artifactId>parcelpath-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.senior</groupId>
+                <artifactId>parcelpath-grpc-contract</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!--
+                      One forked JVM per module, test classes one after another: the Spring tests of a module share fixed
+                      in-memory state per context, and the scenarios never run tests in parallel.
+                    -->
+                    <forkCount>1</forkCount>
+                    <reuseForks>true</reuseForks>
+                    <systemPropertyVariables>
+                        <!-- week-04/contracts, relative to backend/<module>: consumer contract files and the OpenAPI document. -->
+                        <parcelpath.contracts.dir>${project.basedir}/../../contracts</parcelpath.contracts.dir>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

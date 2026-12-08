@@ -1,0 +1,5 @@
+Week 04 (ParcelPath): static review marker.
+Created 2026-12-08 at the user's request after independent read-only reviews found no unresolved blocker:
+- code review round: R1 core, R2 tracking-mvc, R3 tracking-reactive, R4 scripts/scenarios/courier-sim/lab-tools (findings fixed or recorded in GENERATION_BRIEF.md section 9, items 16-35);
+- final documentation review: five independent reviewers over README, docs 01-22, SCENARIO_COVERAGE.md and the 16 ADRs (no blocker; factual errors fixed).
+This marker means ONLY "statically reviewed". Nothing was compiled, run or measured: the project is still NOT EXECUTED. It does not replace .executed, which the user creates after running the project on their Mac.

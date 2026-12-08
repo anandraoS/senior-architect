@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  parcelpath-core: domain, in-memory tracking service, validation, cursor, deadline budget, DTOs, error model,
+  consumer-contract checker and the shared HTTP contract suite. No Spring. Jackson 3 (tools.jackson) only, version
+  managed by the Boot BOM (UNVERIFIED, check C-01 and C-03). GENERATED / NOT EXECUTED.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.senior</groupId>
+        <artifactId>parcelpath</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>parcelpath-core</artifactId>
+    <name>parcelpath-core</name>
+    <description>ParcelPath domain, tracking service, validation and contract checks (no Spring)</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>

@@ -1,0 +1,760 @@
+openapi: 3.0.3
+info:
+  title: ParcelPath tracking API
+  version: "1.1.0"
+  description: |
+    REST contract of the ParcelPath parcel tracking API (fictional courier company, all data synthetic).
+    GENERATED / NOT EXECUTED: this document was written by hand from the design brief and has not been validated
+    against a running server or an OpenAPI linter.
+
+    Served identically by the Spring MVC runtime (port 20401, TLS on 20403 with --tls) and the Spring WebFlux runtime
+    (port 20404). Evolution rule (additive only): a v1 consumer never breaks when the provider adds response
+    properties, so every response schema below accepts unknown properties (`additionalProperties: true`, "tolerant
+    reader"). Request bodies are the opposite: unknown request properties are rejected with `invalid_request`
+    (strict reader, known limitation 12).
+
+    Timestamps are UTC ISO-8601 strings with seconds and a trailing Z, for example `2026-01-01T00:00:00Z`.
+    Every response carries an `X-Request-Id` header. Tracking and history responses carry `Cache-Control: no-store`.
+    JSON property order follows the schemas; nulls are written as `null` (the property is kept).
+
+    Version 1.1 added the response properties `courierId`, `estimatedDelivery` and `weightGrams` of the tracking
+    resource. The consumer contracts consumer-v1-tracking.json and consumer-v1-history.json (same folder) do not
+    depend on them.
+servers:
+  - url: http://127.0.0.1:20401
+    description: Spring MVC runtime, cleartext HTTP/1.1 (h2c enabled)
+  - url: https://localhost:20403
+    description: Spring MVC runtime with local TLS (start.sh --tls, self-signed certificate)
+  - url: http://127.0.0.1:20404
+    description: Spring WebFlux runtime (same REST contract, no gRPC, no TLS)
+tags:
+  - name: tracking
+    description: Read-only resources, unauthenticated (lab only, known limitation 2)
+  - name: courier
+    description: Courier event updates (shared secret header) and the ETA that is fetched from the courier service
+  - name: operations
+    description: Health
+paths:
+  /api/v1/parcels/{id}/tracking:
+    get:
+      tags: [tracking]
+      operationId: getTracking
+      summary: Current tracking state of one parcel
+      parameters:
+        - $ref: "#/components/parameters/ParcelId"
+        - $ref: "#/components/parameters/RequestId"
+      responses:
+        "200":
+          description: The tracking resource.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+            Cache-Control:
+              description: Always `no-store`.
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrackingView"
+              examples:
+                inTransit:
+                  summary: PP-000050, in transit, 45 events
+                  value:
+                    parcelId: PP-000050
+                    status: IN_TRANSIT
+                    origin: Southgate
+                    destination: Lakeside
+                    weightGrams: 2050
+                    eventCount: 45
+                    lastEvent:
+                      seq: 45
+                      status: IN_TRANSIT
+                      location: Kestrel Hub
+                      note: Scanned at hub
+                      occurredAt: "2026-01-03T23:00:00Z"
+                    courierId: CR-01
+                    estimatedDelivery: "2026-01-06T01:00:00Z"
+        "400":
+          $ref: "#/components/responses/InvalidParcelId"
+        "404":
+          $ref: "#/components/responses/ParcelNotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/parcels/{id}/history:
+    get:
+      tags: [tracking]
+      operationId: getHistory
+      summary: Event history of one parcel, oldest first, keyset pagination
+      description: |
+        `cursor` is the opaque `nextCursor` of the previous page (the text is the base64url encoding of the last
+        delivered position; clients must not build or interpret it). `nextCursor` is `null` on the last page. An event
+        appended while a client pages is neither duplicated nor skipped.
+      parameters:
+        - $ref: "#/components/parameters/ParcelId"
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/RequestId"
+      responses:
+        "200":
+          description: One page of events.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+            Cache-Control:
+              description: Always `no-store`.
+              schema:
+                type: string
+                example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryPage"
+              examples:
+                firstPage:
+                  summary: First page of PP-000050 with limit 20 (items shortened)
+                  value:
+                    parcelId: PP-000050
+                    items:
+                      - seq: 1
+                        status: CREATED
+                        location: Southgate
+                        note: Label created
+                        occurredAt: "2026-01-03T01:00:00Z"
+                      - seq: 2
+                        status: IN_TRANSIT
+                        location: Dune Depot
+                        note: Scanned at hub
+                        occurredAt: "2026-01-03T01:30:00Z"
+                    nextCursor: aDE6MjA
+                    limit: 20
+                lastPage:
+                  summary: Last page of PP-000050 (events 41..45, items shortened)
+                  value:
+                    parcelId: PP-000050
+                    items:
+                      - seq: 45
+                        status: IN_TRANSIT
+                        location: Kestrel Hub
+                        note: Scanned at hub
+                        occurredAt: "2026-01-03T23:00:00Z"
+                    nextCursor: null
+                    limit: 20
+        "400":
+          description: Invalid parcel id, limit or cursor.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              examples:
+                invalidLimit:
+                  value: {status: 400, error: invalid_limit, message: "limit must be an integer between 1 and 100."}
+                invalidCursor:
+                  value: {status: 400, error: invalid_cursor, message: "The cursor is not valid."}
+                invalidParcelId:
+                  value: {status: 400, error: invalid_parcel_id, message: "The parcel id must look like PP-000001."}
+        "404":
+          $ref: "#/components/responses/ParcelNotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/parcels:
+    get:
+      tags: [tracking]
+      operationId: listParcels
+      summary: List parcels in ascending id order, optional status filter, keyset pagination
+      description: The fixture has 100 parcels (30 CREATED, 40 IN_TRANSIT, 30 DELIVERED). `limit=100` returns all of them in one page.
+      parameters:
+        - name: status
+          in: query
+          required: false
+          description: Exact upper-case status name; absent or empty means no filter.
+          schema:
+            $ref: "#/components/schemas/ParcelStatus"
+        - $ref: "#/components/parameters/Limit"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/RequestId"
+      responses:
+        "200":
+          description: One page of parcel summaries.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ParcelPage"
+              examples:
+                inTransitPage:
+                  value:
+                    items:
+                      - parcelId: PP-000031
+                        status: IN_TRANSIT
+                        origin: Riverton
+                        destination: Southgate
+                    nextCursor: bDE6UFAtMDAwMDMx
+                    limit: 1
+        "400":
+          description: Invalid status, limit or cursor.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              examples:
+                invalidStatus:
+                  value: {status: 400, error: invalid_status, message: "status must be one of CREATED, IN_TRANSIT, DELIVERED."}
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "500":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/parcels/{id}/events:
+    post:
+      tags: [courier]
+      operationId: addEvent
+      summary: Courier posts a status event (idempotent by eventId)
+      description: |
+        Checks run in this order: request size (411 or 413, decided from the Content-Length header by a filter before
+        anything else), authorisation (401, or 503 when no token is configured on the server), parcel id, media type,
+        body parsing, field rules, unknown parcel (404), idempotency, transition rule. Example messages are those of
+        the MVC runtime; clients must rely on the status and the `error` code only.
+        The same `eventId` with the same content is a replay: 200 with `replayed: true`, nothing is appended. The same
+        `eventId` with different content is 409 `event_id_reused`. CREATED can never be posted (409
+        `invalid_transition`); legal moves are CREATED to IN_TRANSIT, IN_TRANSIT to IN_TRANSIT or DELIVERED.
+        The request needs a `Content-Length` (chunked bodies are refused with 411) of at most 16384 bytes.
+      security:
+        - CourierToken: []
+      parameters:
+        - $ref: "#/components/parameters/ParcelId"
+        - $ref: "#/components/parameters/RequestId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventCommand"
+            example:
+              eventId: evt-20260101-0001
+              status: IN_TRANSIT
+              location: Aster Hub
+              note: Scanned at hub
+      responses:
+        "201":
+          description: The event was appended.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddEventResult"
+              example:
+                eventId: evt-20260101-0001
+                event:
+                  seq: 46
+                  status: IN_TRANSIT
+                  location: Aster Hub
+                  note: Scanned at hub
+                  occurredAt: "2026-01-04T08:00:00Z"
+                replayed: false
+        "200":
+          description: Replay, the same eventId with the same content was already applied; nothing was appended.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AddEventResult"
+              example:
+                eventId: evt-20260101-0001
+                event:
+                  seq: 46
+                  status: IN_TRANSIT
+                  location: Aster Hub
+                  note: Scanned at hub
+                  occurredAt: "2026-01-04T08:00:00Z"
+                replayed: true
+        "400":
+          description: Invalid parcel id, malformed JSON, unknown or missing property, a field rule violated, or an unknown status name.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              examples:
+                invalidRequest:
+                  value: {status: 400, error: invalid_request, message: "eventId must be 8 to 64 characters of letters, digits, '.', '_' or '-'."}
+                malformedJson:
+                  value: {status: 400, error: malformed_json, message: "the request body is not valid JSON"}
+                invalidStatus:
+                  value: {status: 400, error: invalid_status, message: "status must be one of CREATED, IN_TRANSIT, DELIVERED."}
+                invalidParcelId:
+                  value: {status: 400, error: invalid_parcel_id, message: "The parcel id must look like PP-000001."}
+        "401":
+          description: Missing or wrong `X-Courier-Token`.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              example: {status: 401, error: unauthorized, message: "a valid X-Courier-Token header is required"}
+        "404":
+          $ref: "#/components/responses/ParcelNotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "409":
+          description: The transition is not allowed, or the eventId was already used with different content.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              examples:
+                invalidTransition:
+                  value: {status: 409, error: invalid_transition, message: "Status CREATED cannot follow IN_TRANSIT."}
+                eventIdReused:
+                  value: {status: 409, error: event_id_reused, message: "This eventId was already used with different content."}
+        "411":
+          description: The request has no Content-Length.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              example: {status: 411, error: length_required, message: "a Content-Length header is required"}
+        "413":
+          description: The body is larger than 16384 bytes.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              example: {status: 413, error: payload_too_large, message: "the request body must not exceed 16384 bytes"}
+        "415":
+          description: The Content-Type is not application/json.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              example: {status: 415, error: unsupported_media_type, message: "Content-Type must be application/json"}
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          description: No courier token is configured on the server, so courier updates are disabled.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              example: {status: 503, error: courier_updates_disabled, message: "courier updates are not enabled on this server"}
+  /api/v1/parcels/{id}/eta:
+    get:
+      tags: [courier]
+      operationId: getEta
+      summary: Estimated minutes until delivery, answered by the (slow) courier service
+      description: |
+        The call to the courier service is bounded by the deadline `X-Deadline-Ms` (1..5000, default 1000). The
+        budget starts when the handler starts; the courier call gets what is left minus a 50 ms reserve. A courier
+        that is too slow gives 504, a courier that is down or answers nonsense gives 502. A delivered parcel gives 409
+        without calling the courier. Tracking and history never call the courier.
+      parameters:
+        - $ref: "#/components/parameters/ParcelId"
+        - $ref: "#/components/parameters/DeadlineMs"
+        - $ref: "#/components/parameters/RequestId"
+      responses:
+        "200":
+          description: The ETA.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EtaView"
+              example:
+                parcelId: PP-000050
+                courierId: CR-01
+                etaMinutes: 35
+                source: courier
+        "400":
+          description: Invalid parcel id or invalid deadline.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              examples:
+                invalidDeadline:
+                  value: {status: 400, error: invalid_deadline, message: "X-Deadline-Ms must be an integer between 1 and 5000."}
+                invalidParcelId:
+                  value: {status: 400, error: invalid_parcel_id, message: "The parcel id must look like PP-000001."}
+        "404":
+          $ref: "#/components/responses/ParcelNotFound"
+        "405":
+          $ref: "#/components/responses/MethodNotAllowed"
+        "409":
+          description: The parcel was already delivered.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              example: {status: 409, error: already_delivered, message: "The parcel has already been delivered."}
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "502":
+          description: The courier service is unreachable, answered with an error status, or answered with an unusable body.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              example: {status: 502, error: courier_unavailable, message: "the courier service is unavailable"}
+        "504":
+          description: The deadline passed before the courier answered.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/XRequestId"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorBody"
+              example: {status: 504, error: deadline_exceeded, message: "the courier did not answer within the deadline"}
+  /actuator/health:
+    get:
+      tags: [operations]
+      operationId: health
+      summary: Liveness of the runtime
+      responses:
+        "200":
+          description: The runtime is up.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                required: [status]
+                properties:
+                  status:
+                    type: string
+                    example: UP
+components:
+  securitySchemes:
+    CourierToken:
+      type: apiKey
+      in: header
+      name: X-Courier-Token
+      description: |
+        Shared secret of the courier integration. It is generated per start by scripts/start.sh into .run/courier-token
+        (mode 600). Never commit a token; all examples here deliberately contain none.
+  headers:
+    XRequestId:
+      description: |
+        The incoming `X-Request-Id` when it is 1 to 64 characters of `[A-Za-z0-9_-]`, otherwise a generated UUID.
+      schema:
+        type: string
+        example: 7d1c3b0e-5a9e-4c52-9f3a-0d6f1b2a8c11
+  parameters:
+    ParcelId:
+      name: id
+      in: path
+      required: true
+      description: Tracking number, `PP-` followed by six digits.
+      schema:
+        type: string
+        pattern: "^PP-[0-9]{6}$"
+        example: PP-000050
+    Limit:
+      name: limit
+      in: query
+      required: false
+      description: Page size 1..100; absent or empty means 20. Anything else is 400 `invalid_limit`.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      description: Opaque cursor copied from the `nextCursor` of the previous page. Anything else is 400 `invalid_cursor`.
+      schema:
+        type: string
+        maxLength: 128
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      description: Correlation id, 1 to 64 characters of `[A-Za-z0-9_-]`; echoed in the response, otherwise replaced by a UUID.
+      schema:
+        type: string
+        pattern: "^[A-Za-z0-9_-]{1,64}$"
+    DeadlineMs:
+      name: X-Deadline-Ms
+      in: header
+      required: false
+      description: Time budget of the request in milliseconds, 1..5000; absent means 1000. Anything else is 400 `invalid_deadline`.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 5000
+        default: 1000
+  responses:
+    InvalidParcelId:
+      description: The parcel id does not match `^PP-[0-9]{6}$`.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/XRequestId"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorBody"
+          example: {status: 400, error: invalid_parcel_id, message: "The parcel id must look like PP-000001."}
+    ParcelNotFound:
+      description: No parcel with this id exists.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/XRequestId"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorBody"
+          example: {status: 404, error: parcel_not_found, message: "No parcel with this id exists."}
+    MethodNotAllowed:
+      description: The path exists but not for this HTTP method. (An unknown path answers 404 `not_found`.)
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/XRequestId"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorBody"
+          example: {status: 405, error: method_not_allowed, message: "the method is not allowed for this resource"}
+    InternalError:
+      description: Unexpected failure. The body never contains internals such as class names or stack traces.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/XRequestId"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorBody"
+          example: {status: 500, error: internal_error, message: "unexpected server error"}
+  schemas:
+    ParcelStatus:
+      type: string
+      enum: [CREATED, IN_TRANSIT, DELIVERED]
+      description: Legal moves are CREATED to IN_TRANSIT, IN_TRANSIT to IN_TRANSIT or DELIVERED; DELIVERED is final.
+    ErrorBody:
+      type: object
+      description: The uniform error body of every failed request. New error codes may be added later; clients must treat unknown codes by their HTTP status.
+      additionalProperties: true
+      required: [status, error, message]
+      properties:
+        status:
+          type: integer
+          description: The HTTP status repeated in the body.
+          example: 404
+        error:
+          type: string
+          description: Stable machine-readable code.
+          enum:
+            - invalid_parcel_id
+            - invalid_limit
+            - invalid_cursor
+            - invalid_status
+            - invalid_request
+            - malformed_json
+            - invalid_deadline
+            - unauthorized
+            - parcel_not_found
+            - not_found
+            - method_not_allowed
+            - invalid_transition
+            - event_id_reused
+            - already_delivered
+            - length_required
+            - payload_too_large
+            - unsupported_media_type
+            - courier_updates_disabled
+            - courier_unavailable
+            - deadline_exceeded
+            - internal_error
+        message:
+          type: string
+          description: Short fixed English text, safe to show.
+    EventView:
+      type: object
+      additionalProperties: true
+      required: [seq, status, location, note, occurredAt]
+      properties:
+        seq:
+          type: integer
+          minimum: 1
+          description: 1-based sequence number within the parcel history, contiguous.
+        status:
+          $ref: "#/components/schemas/ParcelStatus"
+        location:
+          type: string
+        note:
+          type: string
+          description: Empty string when there is no note.
+        occurredAt:
+          type: string
+          format: date-time
+          description: UTC with seconds, for example 2026-01-01T00:00:00Z.
+    TrackingView:
+      type: object
+      additionalProperties: true
+      required: [parcelId, status, origin, destination, weightGrams, eventCount, lastEvent, courierId, estimatedDelivery]
+      properties:
+        parcelId:
+          type: string
+          pattern: "^PP-[0-9]{6}$"
+        status:
+          $ref: "#/components/schemas/ParcelStatus"
+        origin:
+          type: string
+        destination:
+          type: string
+        weightGrams:
+          type: integer
+          description: Added in v1.1 (additive).
+        eventCount:
+          type: integer
+          minimum: 1
+        lastEvent:
+          $ref: "#/components/schemas/EventView"
+        courierId:
+          type: string
+          pattern: "^CR-[0-9]{2}$"
+          description: Added in v1.1 (additive).
+        estimatedDelivery:
+          type: string
+          format: date-time
+          nullable: true
+          description: Added in v1.1 (additive). The property is present and null when the parcel is DELIVERED.
+    HistoryPage:
+      type: object
+      additionalProperties: true
+      required: [parcelId, items, nextCursor, limit]
+      properties:
+        parcelId:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/EventView"
+        nextCursor:
+          type: string
+          nullable: true
+          description: Cursor of the next page; null (property kept) on the last page.
+        limit:
+          type: integer
+          description: The effective page size.
+    ParcelSummary:
+      type: object
+      additionalProperties: true
+      required: [parcelId, status, origin, destination]
+      properties:
+        parcelId:
+          type: string
+        status:
+          $ref: "#/components/schemas/ParcelStatus"
+        origin:
+          type: string
+        destination:
+          type: string
+    ParcelPage:
+      type: object
+      additionalProperties: true
+      required: [items, nextCursor, limit]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ParcelSummary"
+        nextCursor:
+          type: string
+          nullable: true
+        limit:
+          type: integer
+    EtaView:
+      type: object
+      additionalProperties: true
+      required: [parcelId, courierId, etaMinutes, source]
+      properties:
+        parcelId:
+          type: string
+        courierId:
+          type: string
+        etaMinutes:
+          type: integer
+        source:
+          type: string
+          enum: [courier]
+    EventCommand:
+      type: object
+      description: Request body. Strict reader, so unknown properties are rejected with 400 `invalid_request`.
+      additionalProperties: false
+      required: [eventId, status, location]
+      properties:
+        eventId:
+          type: string
+          pattern: "^[A-Za-z0-9._-]{8,64}$"
+          description: Idempotency key, unique per parcel.
+        status:
+          type: string
+          description: IN_TRANSIT or DELIVERED. CREATED is a valid name but is always 409 `invalid_transition`; any other value is 400 `invalid_status`.
+          example: IN_TRANSIT
+        location:
+          type: string
+          pattern: "^[A-Za-z0-9 .,'-]{1,60}$"
+        note:
+          type: string
+          maxLength: 200
+          description: Optional, no control characters; a missing note is stored as an empty string.
+    AddEventResult:
+      type: object
+      additionalProperties: true
+      required: [eventId, event, replayed]
+      properties:
+        eventId:
+          type: string
+        event:
+          $ref: "#/components/schemas/EventView"
+        replayed:
+          type: boolean
+          description: True (HTTP 200) when the same eventId with the same content had already been applied.

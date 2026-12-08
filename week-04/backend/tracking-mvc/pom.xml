@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  tracking-mvc: Spring MVC REST (20401), gRPC server (20402), optional TLS connector (20403), JDK HttpClient courier client.
+  GENERATED / NOT EXECUTED. Boot 4.0.0 starter names UNVERIFIED (check C-01). grpc-netty-shaded carries its own shaded Netty,
+  so it cannot clash with Tomcat or with other Netty versions on the class path.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.senior</groupId>
+        <artifactId>parcelpath</artifactId>
+        <version>1.0.0</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>tracking-mvc</artifactId>
+    <name>tracking-mvc</name>
+    <description>ParcelPath tracking service on Spring MVC (platform or virtual threads), with gRPC and local TLS</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.senior</groupId>
+            <artifactId>parcelpath-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.senior</groupId>
+            <artifactId>parcelpath-grpc-contract</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.grpc</groupId>
+            <artifactId>grpc-netty-shaded</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.grpc</groupId>
+            <artifactId>grpc-stub</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.grpc</groupId>
+            <artifactId>grpc-protobuf</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>tracking-mvc-${project.version}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>com.senior.parcelpath.mvc.ParcelPathMvcApplication</mainClass>
+                </configuration>
+                <executions>
+                    <execution>
+                        <!-- Same id as the parent's execution, so this merges with it instead of adding a second 'default'. -->
+                        <id>repackage</id>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
