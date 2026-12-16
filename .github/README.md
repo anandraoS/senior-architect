@@ -1,6 +1,6 @@
 # 18 · N+1 database round trips
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-18-n-plus-one/production-scenarios/18-n-plus-one/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-18-n-plus-one/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-18-n-plus-one/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-18-n-plus-one/production-scenarios/18-n-plus-one/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-18-n-plus-one/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-18-n-plus-one/production-scenarios/MONITORING.md)
 
 **Customer report** — An order page slows down as line items increase.
 
