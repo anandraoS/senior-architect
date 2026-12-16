@@ -67,3 +67,30 @@ sum by (namespace,pod,container) (increase(kube_pod_container_status_restarts_to
 ```
 
 Confirm the denominator is meaningful and use route templates rather than user IDs as metric labels. For the separate real Kafka experiment see [the broker-based lag lab](../infrastructure/kafka/lag-lab/README.md) and [its Grafana dashboard](http://localhost:3000/d/consumer-lag-lab/kafka-consumer-lag-lab). Project 29 itself is a local queue model.
+
+## Prometheus and Grafana
+
+The existing Kafka Compose network contains a read-only incident-metrics service. It reads the latest .run/<case>/samples.tsv for each case and exposes /metrics on internal port 20991. No additional broker or database is needed. The shared fault rules in shared/faults.js keep the local board and exporter aligned. Labels contain case IDs, project names, phases and fixed signal names. Raw evidence, user identifiers and log messages stay out of metric labels.
+
+[Check Prometheus targets](http://127.0.0.1:9090/targets) for production-incidents. Expect UP with a one-second scrape interval. In Grafana Explore select Prometheus and try these instant queries.
+
+```promql
+up{job="production-incidents"}
+sum(lab_recovered{job="production-incidents"})
+lab_signal{scenario="29"}
+lab_affected_probes{scenario="32"}
+```
+
+The phase totals are gauges for one capture and reset on rerun. The signal cards show the last affected incident probe and latest baseline and recovery probes. Compare them with phase totals to avoid mistaking a representative sample for an average. Recovery requires a clean baseline, a detected fault and five clean final probes. A lagging queue may still have affected probes early in recovery. The recent fault percentage graph uses the last ten probes and hides idle captures after four seconds. Historical charts require Prometheus to have been running during the incident. Opening a saved recording does not reconstruct missing history.
+
+Use the index branch for all 72 cases or a dedicated incident branch for one case. Keep the branch checked out while monitoring because the Compose bind mounts reference its source files. From the repository root with the existing Kafka stack configured, start monitoring before the exercise.
+
+```bash
+mkdir -p production-scenarios/.run
+docker compose -f infrastructure/kafka/compose.yaml up -d incident-metrics prometheus grafana
+docker compose -f infrastructure/kafka/compose.yaml kill -s HUP prometheus
+```
+
+Run the case using its README, then select its ID in [Grafana](http://127.0.0.1:3000/d/production-incidents/production-incidents-c2b7-72-rehearsals). After recovery, allow three seconds for scraping and run `python3 production-scenarios/verify-grafana.py --history`. The check covers the projects present on the current branch.
+
+After changing exporter code, restart incident-metrics. After a Prometheus configuration change validate with promtool and send SIGHUP. Grafana provisions the JSON dashboard automatically.
