@@ -1,6 +1,6 @@
 # 10 · One tenant monopolizes compute
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
 
 **Customer report** — A small customer cohort reports severe latency on an otherwise fast endpoint.
 

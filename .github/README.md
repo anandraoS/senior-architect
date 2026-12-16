@@ -1,6 +1,6 @@
 # 10 · One tenant monopolizes compute
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-10-hot-tenant/production-scenarios/10-hot-tenant/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-10-hot-tenant/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-10-hot-tenant/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-10-hot-tenant/production-scenarios/10-hot-tenant/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-10-hot-tenant/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-10-hot-tenant/production-scenarios/MONITORING.md)
 
 **Customer report** — A small customer cohort reports severe latency on an otherwise fast endpoint.
 
