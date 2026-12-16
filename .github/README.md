@@ -1,6 +1,6 @@
 # 06 · Retained objects grow across requests
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-06-heap-retention/production-scenarios/06-heap-retention/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-06-heap-retention/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-06-heap-retention/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-06-heap-retention/production-scenarios/06-heap-retention/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-06-heap-retention/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-06-heap-retention/production-scenarios/MONITORING.md)
 
 **Customer report** — Memory pressure grows while request volume stays steady.
 
