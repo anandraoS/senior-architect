@@ -1,6 +1,6 @@
 # 07 · Allocation pressure and frequent GC
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-07-allocation-churn/production-scenarios/07-allocation-churn/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-07-allocation-churn/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-07-allocation-churn/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-07-allocation-churn/production-scenarios/07-allocation-churn/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-07-allocation-churn/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-07-allocation-churn/production-scenarios/MONITORING.md)
 
 **Customer report** — Latency becomes uneven during report generation.
 
