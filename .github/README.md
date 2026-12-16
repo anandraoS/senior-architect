@@ -1,6 +1,6 @@
 # 24 · Simultaneous cache misses overwhelm the origin
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-24-cache-stampede/production-scenarios/24-cache-stampede/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-24-cache-stampede/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-24-cache-stampede/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-24-cache-stampede/production-scenarios/24-cache-stampede/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-24-cache-stampede/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-24-cache-stampede/production-scenarios/MONITORING.md)
 
 **Customer report** — A traffic spike follows the expiry of one popular item.
 
