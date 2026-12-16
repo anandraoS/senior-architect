@@ -4,6 +4,20 @@
 
 [Start with the incident guide](https://github.com/anandraoS/senior-architect/blob/codex/production-scenarios/production-scenarios/INCIDENT-GUIDE.md) · [Dynatrace, JVM, SQL and Grafana walkthrough](https://github.com/anandraoS/senior-architect/blob/codex/production-scenarios/production-scenarios/MONITORING.md)
 
+## Review the recorded incidents
+
+From the repository root on the index branch, open the local recording with `open production-scenarios/.run/dashboard.html`. Select an incident or use the arrows. The three cards preserve the healthy state, an affected probe and the restored state. Click the chart or use the probe slider to inspect the transition.
+
+To capture a fresh set with Java 21, Python 3.9+ and the existing Week 02 PostgreSQL instance, run the following. The batch runs up to 12 labs concurrently. Use the individual runner for isolated performance measurements.
+
+```bash
+bash week-02/scripts/db-up.sh
+python3 production-scenarios/run-all.py
+open production-scenarios/.run/dashboard.html
+```
+
+To refresh selected cases, run `python3 production-scenarios/run-all.py 14 29` and then `python3 production-scenarios/replay.py` after all recordings are available. Each run replaces the selected local samples. The offline dashboard contains lab evidence and stays in the ignored .run folder.
+
 ## Solve all 72
 
 On the index branch run `python3 production-scenarios/practice.py` with Python 3.9 or newer. You get a customer report before the diagnosis. Answer five questions, compare your response with the guide and score yourself. Credit each specific, defensible answer once. Only 5/5 marks a case solved. The next draw prefers unseen cases and then retries. Use `python3 production-scenarios/practice.py status` for remaining IDs or append an ID such as `37` to practice a particular case.
@@ -33,7 +47,7 @@ git switch codex/production-scenarios
 bash production-scenarios/run.sh 01
 ```
 
-Open [the live incident board](http://127.0.0.1:20990). Compare 8 seconds of baseline, 35 seconds of injected behavior and 12 seconds of recovery. Use Ctrl-C before starting another case. Evidence stays under the ignored production-scenarios/.run directory. Each new run replaces that case’s prior sample file. All examples use fictional data. **PREDICTED** behavior is documented for rehearsal. These exercises have not been executed or validated against a Dynatrace tenant.
+Open [the live incident board](http://127.0.0.1:20990). Compare 8 seconds of baseline, 35 seconds of injected behavior and 12 seconds of recovery. Use Ctrl-C before starting another case. Evidence stays under the ignored production-scenarios/.run directory. Each new run replaces that case’s prior sample file. All examples use fictional data. **PREDICTED** behavior is documented for rehearsal. Dynatrace instructions require an instrumented environment and have not been validated against a tenant.
 
 Java 21 JDK and Bash are required. The six PostgreSQL projects also require the existing Week 02 database and JDBC driver, downloaded with Maven on a cache miss. The local models do not require Kubernetes, Kafka or Dynatrace. No monitoring account is needed for the browser board.
 

@@ -89,7 +89,8 @@ abstract class Lab {
     public static void main(String[] args) throws Exception {
         name=args[0]; output=Path.of(args[1]);
         var project=new Scenario();
-        serve();
+        boolean batch = args.length == 3 && args[2].equals("--batch");
+        if (!batch) serve();
         Files.writeString(output.resolve("pid"),pid+"\n");
         Files.writeString(output.resolve("samples.tsv"),"utc\tphase\tprobe\tstatus\tms\tcpuPctOneCore\theapMiB\tthreads\tevidence\n");
         try {
@@ -98,6 +99,7 @@ abstract class Lab {
             phase(project,"incident",35);
             phase(project,"recovery",12);
             phase="finished";
+            if (batch) System.exit(0);
             System.out.println("Complete. Dashboard available for 5 minutes.");
             Thread.sleep(300000);
         } catch(Exception ex) {

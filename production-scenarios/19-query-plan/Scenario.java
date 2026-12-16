@@ -21,7 +21,7 @@ final class Scenario extends Lab {
                 String q="explain (analyze,buffers) select id from "+table+" where "+(bad?"id::text='19888'":"id=19888");
                 long t=System.nanoTime();
                 String plan=sql(c,q);
-                return ok("planAndExecutionUs="+(System.nanoTime()-t)/1000+" "+plan.replace(table,"fixture"));
+                return ok("planAndExecutionUs="+(System.nanoTime()-t)/1000+" "+plan.replace(table.substring(table.indexOf('.')+1),"fixture"));
             }finally{c.rollback();Thread.sleep(400);}
         }
     }
