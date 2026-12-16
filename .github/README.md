@@ -1,6 +1,6 @@
 # 21 · A downstream dependency dominates latency
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-21-downstream-latency/production-scenarios/21-downstream-latency/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-21-downstream-latency/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-21-downstream-latency/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-21-downstream-latency/production-scenarios/21-downstream-latency/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-21-downstream-latency/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-21-downstream-latency/production-scenarios/MONITORING.md)
 
 **Customer report** — Shipping quotes slow the entire checkout.
 
