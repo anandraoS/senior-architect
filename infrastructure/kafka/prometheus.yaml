@@ -16,3 +16,8 @@ scrape_configs:
         type: A
         port: 9406
         refresh_interval: 2s
+  - job_name: production-incidents
+    scrape_interval: 1s
+    scrape_timeout: 900ms
+    static_configs:
+      - targets: ["incident-metrics:20991"]
