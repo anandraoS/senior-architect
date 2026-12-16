@@ -1,6 +1,6 @@
 # 12 · Malformed configuration breaks a release
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-12-bad-config/production-scenarios/12-bad-config/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-12-bad-config/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-12-bad-config/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-12-bad-config/production-scenarios/12-bad-config/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-12-bad-config/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-12-bad-config/production-scenarios/MONITORING.md)
 
 **Customer report** — Only the new deployment rejects traffic during initialization.
 
