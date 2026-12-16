@@ -2,35 +2,160 @@
 <title>Incident rehearsal</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1200px;background:#101929;color:#ecf3ff;font:16px/1.55 system-ui}h1{margin:.3em 0;font-size:clamp(24px,4vw,44px)}small,p{color:#a8bbd5}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}article,figure{background:#19273b;border:1px solid #354862;border-radius:12px;padding:18px;margin:8px 0}b{display:block;font-size:27px}strong{color:#65dccc}table{width:100%;font-variant-numeric:tabular-nums;text-align:left;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #354862}canvas{width:100%;height:200px}div{overflow:auto}pre{white-space:pre-wrap;color:#a9eee0}footer{color:#b3c4d9}span{padding-right:18px}
+nav{margin:16px 0}select,button{font:inherit;background:#20334c;color:white;border:1px solid #516488;padding:9px;border-radius:8px;max-width:100%}
+button:disabled{opacity:.45}button,select{cursor:pointer}#compare{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+#compare p{font:15px/1.55 monospace;color:white;overflow-wrap:anywhere}#compare article{min-width:0}
+h1{font-size:clamp(23px,3vw,36px)}#phase{display:block;margin:10px 0}#stats b{font-size:20px}
 </style>
-<small>INCIDENT REHEARSAL / JAVA 21</small><h1 id="name"></h1><strong id="phase"></strong>
-<section id="stats"></section>
+<small>INCIDENT REHEARSAL / JAVA 21</small><nav hidden><button id="prev">←</button> <select aria-label="Choose a scenario"></select> <button id="next">→</button> <small id="date"></small></nav><h1 id="name"></h1><strong id="phase"></strong>
+<p id="ticket"></p><section id="compare"></section>
+<small>Recovery requires a clean baseline, an observed problem and five clean final probes. The lab removes the fault automatically. Suggested production actions are for review.</small>
+<p id="action"></p><p id="criteria"></p>
 <figure><span style="color:#83baff">Baseline</span><span style="color:#ffac79">Incident</span><span style="color:#65dccc">Recovery</span>
-<canvas width="1500" height="300"></canvas><small id="scale"></small></figure>
-<div><table><thead><tr><th>Phase</th><th>Probes</th><th>Non-2xx</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th><th>Max ms</th></tr></thead><tbody></tbody></table></div>
-<h3>Latest evidence</h3><pre></pre>
-<footer>Probe duration includes the entire exercise. Status is the lab outcome. CPU is process time during a probe relative to one core. Small samples make p99 close to the maximum. A successful status can still hide incorrect results.</footer>
+<canvas width="1500" height="300"></canvas><small id="scale"></small>
+<details id="inspect"><summary>Inspect individual probes</summary>
+<label>Probe timeline <input type="range" min="0" value="0" style="width:100%"></label>
+<p id="probe" style="overflow-wrap:anywhere"></p></details></figure>
+<div><table><thead><tr><th>Phase</th><th>Probes</th><th>Problem probes</th><th>Non-2xx</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th><th>Max ms</th></tr></thead><tbody></tbody></table></div>
+<section id="stats"></section><h3>Latest evidence</h3><pre></pre>
+<footer>Probe duration includes the entire exercise. Status is the lab outcome. CPU is process time during a probe relative to one core. Estimates for sub-millisecond probes are noisy. Small samples make p99 close to the maximum. A successful status can still hide incorrect results.</footer>
 <script>
-const el=s=>document.querySelector(s), colors={baseline:'#83baff',incident:'#ffac79',recovery:'#65dccc'};
+const archive = null; // replaced by replay.py with captured samples
+const el = s => document.querySelector(s);
+const colors = {baseline:'#83baff', incident:'#ffac79', recovery:'#65dccc'};
+
+// Some faults violate business invariants even when every response is 200.
+const signatures = {
+  1:/ranker=exhaustive/, 5:/statementMs=[5-9]\d\d\b|statementMs=\d{4,}/,
+  6:/retainedMiB=[1-9]/, 7:/allocatedKiB=16384/, 8:/scope=entire/,
+  14:/rows=8000/, 15:/rowsExamined=350000/, 18:/roundTrips=40/,
+  19:/Seq Scan/, 21:/shippingQuoteMs=[5-9]\d\d|shippingQuoteMs=\d{4,}/,
+  24:/originCalls=8/, 25:/capacity=4 /, 29:/outstanding=[1-9]/,
+  30:/busiest=10[0-9]/, 32:/invariant=false/, 33:/finalVersion=2/,
+  39:/modeledThrottleMs=320/, 49:/visible=false/, 50:/actual=110/,
+  51:/confirmed=2/, 52:/missing=true/, 53:/exported=\[4, 3, 3, 2\]/,
+  54:/charged=0\.10/, 56:/receipt=false/, 59:/unresolved=3/,
+  60:/available=9 /, 61:/run=skipped/, 62:/overlapMin=35/,
+  63:/lateOrderIncluded=false/, 64:/acceptedFiles=2/, 65:/retainedErrorTraces=0/,
+  66:/rejected=400/, 68:/blockedMs=120/, 69:/breach=true/, 70:/breach=true/,
+  72:/shortBurn=12\.0x/
+};
+function fault(id,r) {
+  if(id===67) return r[8].includes('committed=false') && r[3]==='200';
+  if(id===10) return r[8].includes('bulk-export') && +r[4]>=400;
+  return +r[3]>=300 || !!signatures[id]?.test(r[8]);
+}
+function render(name,state,rows) {
+  const id=parseInt(name,10);
+  el('#name').textContent=name.replaceAll('-',' ');
+  el('#phase').textContent=state;
+  el('#compare').replaceChildren();
+  el('tbody').replaceChildren();
+  el('#stats').replaceChildren();
+  el('pre').textContent='';
+  const c=el('canvas').getContext('2d');
+  c.clearRect(0,0,1500,300);
+  if(!rows.length) return;
+  const last=rows.at(-1);
+  const max=Math.max(1,...rows.map(r=>+r[4]));
+  const start=Date.parse(rows[0][0]);
+  const span=Math.max(55000,Date.parse(last[0])-start);
+  for(const r of rows){
+    const x=(Date.parse(r[0])-start)/span*1495;
+    c.fillStyle=colors[r[1]];
+    const h=Math.max(3,255*r[4]/max);
+    c.fillRect(x,260-h,4,h);
+    c.fillStyle=fault(id,r)?'#ff896c':'#65dccc';
+    c.fillRect(x,280,4,18);
+  }
+  el('#scale').textContent='0–'+(span/1000).toFixed(1)+' s · latency 0–'+max+' ms · bottom strip shows detected problems in orange and other probes in green';
+  const groups=Object.keys(colors).map(k=>rows.filter(r=>r[1]===k));
+  const [base,incident,recovery]=groups;
+  const problem=incident.filter(r=>fault(id,r));
+  const slider=el('input');
+  const changed=slider.dataset.case!==name;
+  slider.dataset.case=name;
+  slider.max=rows.length-1;
+  if(changed || !el('#inspect').open) slider.value=problem.length?rows.indexOf(problem[0]):rows.length-1;
+  slider.oninput=()=>{
+    const r=rows[+slider.value];
+    el('#probe').textContent=[r[0].slice(11,23)+' UTC',r[1]+' #'+r[2],fault(id,r)?'Problem':'Clear',
+      'status '+r[3],r[4]+' ms',r[8]].join(' · ');
+  };
+  slider.oninput();
+  el('canvas').onclick=event=>{
+    const time=start+span*event.offsetX/el('canvas').clientWidth;
+    const pos=rows.findIndex(r=>Date.parse(r[0])>=time);
+    slider.value=pos<0?rows.length-1:pos;
+    el('#inspect').open=true;
+    slider.oninput();
+  };
+  const recovered=base.length && !base.some(r=>fault(id,r)) && problem.length &&
+    recovery.length>=5 && !recovery.slice(-5).some(r=>fault(id,r));
+  if(state==='Recorded' || state.startsWith('FINISHED')){
+    const stable=recovery.findLastIndex(r=>fault(id,r))+1;
+    const delay=recovered ? ((Date.parse(recovery[stable][0])-Date.parse(recovery[0][0]))/1000).toFixed(1) : '';
+    el('#phase').textContent=state+' · '+(recovered?'Problem observed · recovered · stable from +'+delay+' s into recovery':'Review evidence');
+    el('#phase').style.color=recovered?colors.recovery:colors.incident;
+  }
+  for(const [index,k] of Object.keys(colors).entries()){
+    const subset=groups[index];
+    const card=document.createElement('article');
+    const title=document.createElement('strong');
+    title.style.color=colors[k];
+    title.textContent=['Baseline','Problem','Recovery'][index];
+    card.append(title);
+    el('#compare').append(card);
+    if(!subset.length){card.append(' · waiting');continue}
+    const affected=subset.filter(r=>fault(id,r));
+    let candidates=index===1 && affected.length ? affected : subset;
+    // Compare like-for-like cohorts when failures are intermittent.
+    if(index!==1 && problem.length){
+      const match=subset.filter(r=>r[2]===problem[0][2]);
+      if(match.length && [10,14,15,34,36,44,45,46,47,48,52,55,67].includes(id)) candidates=match;
+    }
+    const sample=index===1 && [10,14,15,34,36,44,45,46,47,48,52,55,67].includes(id) ? candidates[0] : candidates.at(-1);
+    const detail=document.createElement('p');
+    detail.textContent=sample[8];
+    card.append(detail, 'Status '+sample[3]+' · '+sample[4]+' ms · probe '+sample[2]);
+    const v=subset.map(r=>+r[4]).sort((a,b)=>a-b);
+    const tr=el('tbody').insertRow();
+    for(const x of [k,v.length,affected.length,subset.filter(r=>+r[3]>=300).length,
+        ...[.5,.95,.99,1].map(q=>v[Math.ceil(v.length*q)-1])]) tr.insertCell().textContent=x;
+  }
+  for(const [label,value] of [['Latest probe',last[4]+' ms'],['CPU · one core',last[5]+'%'],['Heap used',last[6]+' MiB'],['JVM threads',last[7]]]){
+    const box=document.createElement('article'),num=document.createElement('b');
+    num.textContent=value;box.append(label,num);el('#stats').append(box);
+  }
+  el('pre').textContent=rows.slice(-6).map(r=>r[0].slice(11,23)+'  '+r[3]+'  '+r[8]).join('\n');
+}
 async function refresh(){
- try{
- const [head,...lines]=(await (await fetch('/samples')).text()).trim().split('\n');
- const [name,phase,pid]=head.split('\t');
- el('#name').textContent=name.replaceAll('-',' ');el('#phase').textContent=phase.toUpperCase()+' · PID '+pid;
- const rows=lines.map(s=>s.split('\t')), last=rows.at(-1); if(!last)return;
- el('#stats').replaceChildren();
- for(const [label,value] of [['Probe duration',last[4]+' ms'],['CPU · one core',last[5]+'%'],['Heap used',last[6]+' MiB'],['JVM threads',last[7]]]){
- let box=document.createElement('article'),num=document.createElement('b');num.textContent=value;box.append(label,num);el('#stats').append(box)}
- let max=Math.max(1,...rows.map(r=>+r[4])), c=el('canvas').getContext('2d');c.clearRect(0,0,1500,300);
- for(let r of rows){c.fillStyle=colors[r[1]];let h=Math.max(3,285*r[4]/max);c.fillRect((Date.parse(r[0])-Date.parse(rows[0][0]))/58000*1490,300-h,4,h)}
- el('#scale').textContent='Elapsed time → 58 s · vertical scale 0 to '+max+' ms';
- el('tbody').replaceChildren();
- for(let k of Object.keys(colors)){
- let subset=rows.filter(r=>r[1]===k),v=subset.map(r=>+r[4]).sort((a,b)=>a-b);if(!v.length)continue;
- let tr=el('tbody').insertRow();for(let x of [k,v.length,subset.filter(r=>r[3]>=300).length,...[.5,.95,.99,1].map(q=>v[Math.ceil(v.length*q)-1])])tr.insertCell().textContent=x;
- }
- el('pre').textContent=rows.slice(-6).map(r=>r[0].slice(11,23)+'  '+r[3]+'  '+r[8]).join('\n');
- }catch(e){el('#phase').textContent='Disconnected · last samples retained'}
- finally{setTimeout(refresh,1000)}
-}refresh()
+  try{
+    const response=await fetch('/samples');
+    if(!response.ok) throw Error();
+    const [head,...lines]=(await response.text()).trim().split('\n');
+    const [name,phase,pid]=head.split('\t');
+    render(name,phase.toUpperCase()+' · PID '+pid,lines.map(s=>s.split('\t')));
+  }catch(e){el('#phase').textContent='Disconnected · last samples retained'}
+  finally{setTimeout(refresh,1000)}
+}
+if(archive){
+  const menu=el('select');
+  el('nav').hidden=false;
+  for(const item of archive) menu.add(new Option(item.title,item.name));
+  function selectCase(){
+    const item=archive[menu.selectedIndex];
+    render(item.name,'Recorded',item.rows);
+    el('#ticket').textContent=item.report;
+    el('#action').textContent=item.action;
+    el('#criteria').textContent=item.criteria;
+    el('#date').textContent=item.rows[0][0].slice(0,19).replace('T',' ')+' UTC';
+    el('#prev').disabled=menu.selectedIndex===0;
+    el('#next').disabled=menu.selectedIndex===archive.length-1;
+  }
+  menu.onchange=selectCase;
+  el('#prev').onclick=()=>{menu.selectedIndex--;selectCase()};
+  el('#next').onclick=()=>{menu.selectedIndex++;selectCase()};
+  selectCase();
+}else refresh();
 </script></html>

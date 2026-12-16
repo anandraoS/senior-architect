@@ -1,6 +1,6 @@
 # 13 · Unclosed resources exhaust a handle budget
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-13-handle-leak/production-scenarios/13-handle-leak/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-13-handle-leak/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-13-handle-leak/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-13-handle-leak/production-scenarios/13-handle-leak/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-13-handle-leak/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-13-handle-leak/production-scenarios/MONITORING.md)
 
 **Customer report** — A service gradually stops opening files even though heap looks healthy.
 
