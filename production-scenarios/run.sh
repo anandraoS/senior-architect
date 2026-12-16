@@ -22,5 +22,8 @@ if [[ -f "$dir/POSTGRES" ]]; then
   cp="$cp:$jar"
 fi
 javac --release 21 -d "$out" shared/Lab.java "$dir/Scenario.java"
+if [[ ${2:-} == --batch ]]; then
+  exec java -Xms48m -Xmx160m -XX:ActiveProcessorCount=2 -cp "$cp" Lab "$dir" "$out" --batch
+fi
 echo "Open http://127.0.0.1:20990  |  Evidence in $out  |  Ctrl-C stops the lab"
 exec java -Xms48m -Xmx160m -XX:ActiveProcessorCount=2 -cp "$cp" Lab "$dir" "$out"
