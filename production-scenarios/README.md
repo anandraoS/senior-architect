@@ -4,6 +4,24 @@
 
 [Start with the incident guide](INCIDENT-GUIDE.md) · [Dynatrace, JVM, SQL and Grafana walkthrough](MONITORING.md)
 
+## Run one scenario
+
+From the repository root on the index branch, start Docker Desktop and use Python 3.9+ and JDK 21. The launcher accepts one number. For example, run the CPU case with
+
+```bash
+./production-scenarios/scenario 1
+```
+
+Choose any ID from 1 through 72. Leading zeros are optional. The launcher starts the existing Week 02 PostgreSQL database, Kafka with JMX, Kafka UI, metrics exporters, Prometheus and Grafana. It waits for readiness and launches only the selected Java project in the background. First use may download dependencies. PostgreSQL labs need Maven if the JDBC driver is missing.
+
+Follow the printed Grafana link or open [the live board](http://127.0.0.1:20990). After about 55 seconds you can launch another number. The script refuses to replace an active run. The live board closes five minutes after recovery. Shared services remain available until you stop them.
+
+```bash
+./production-scenarios/scenario 0
+```
+
+Zero stops the launcher’s Java lab and the shared stack, including services already running before launch. Other projects using that stack will disconnect. Data volumes and recordings are retained. Each new run replaces that case’s previous samples. Logs are in `production-scenarios/.run/`.
+
 ## Grafana and Prometheus
 
 Open [Production incidents in Grafana](http://127.0.0.1:3000/d/production-incidents/production-incidents-c2b7-72-rehearsals?var-scenario=29) and choose a scenario. The first row reports whether the fault appeared and the final five probes were clear. Compare the three measurements and the affected counts. The two live graphs use the selected time range. To see an older incident, set an absolute range from **Run started** through the next two minutes. The phase cards retain the latest capture while the exporter runs.

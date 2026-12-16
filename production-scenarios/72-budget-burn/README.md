@@ -6,6 +6,16 @@
 
 **Manager decision** — What evidence would justify resuming releases? Name the affected cohort, incident owner and next update time. Identify one observation that would rule out your leading hypothesis.
 
+## Run with shared services
+
+From the repository root on this incident branch or the index branch, use Docker Desktop, Python 3.9+ and JDK 21. Start this case with the shared PostgreSQL, Kafka, Kafka UI, exporters, Prometheus and Grafana services.
+
+```bash
+./production-scenarios/scenario 72
+```
+
+Follow the printed Grafana link. After recovery, use `./production-scenarios/scenario 0` to stop the lab and shared services. This disconnects other projects using those services and preserves data volumes. The manual runner below is an alternative.
+
 ## Reproduce locally
 
 With Java 21 and Bash, run from a clean checkout. Skip the first two lines on the index branch.
