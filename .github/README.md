@@ -1,6 +1,6 @@
 # 05 · A database call dominates response time
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-05-slow-sql/production-scenarios/05-slow-sql/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-05-slow-sql/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-05-slow-sql/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-05-slow-sql/production-scenarios/05-slow-sql/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-05-slow-sql/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-05-slow-sql/production-scenarios/MONITORING.md)
 
 **Customer report** — The balance API becomes slow for a subset of requests.
 
