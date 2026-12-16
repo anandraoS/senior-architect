@@ -1,6 +1,6 @@
 # 26 · One tenant receives 429 responses
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-26-rate-limit/production-scenarios/26-rate-limit/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-26-rate-limit/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-26-rate-limit/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-26-rate-limit/production-scenarios/26-rate-limit/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-26-rate-limit/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-26-rate-limit/production-scenarios/MONITORING.md)
 
 **Customer report** — Batch imports fail while normal browsing looks healthy.
 
