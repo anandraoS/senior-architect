@@ -1,6 +1,6 @@
 # 14 · Oversized responses hurt a few users
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-14-large-response/production-scenarios/14-large-response/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-14-large-response/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-14-large-response/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-14-large-response/production-scenarios/14-large-response/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-14-large-response/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-14-large-response/production-scenarios/MONITORING.md)
 
 **Customer report** — Users with long histories report slow downloads.
 
