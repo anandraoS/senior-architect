@@ -1,0 +1,35 @@
+# 56 · Consumer commits before processing completes
+
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-56-checkpoint/production-scenarios/56-checkpoint/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-56-checkpoint/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-56-checkpoint/production-scenarios/MONITORING.md)
+
+**Customer report** — A missing notification is reported even though consumer lag is zero.
+
+**Manager decision** — Why can a healthy lag graph coexist with lost work? Name the affected cohort, incident owner and next update time. Identify one observation that would rule out your leading hypothesis.
+
+## Reproduce locally
+
+With Java 21 and Bash, run from a clean checkout. Skip the first two lines on the index branch.
+
+```bash
+git fetch origin
+git switch codex/incident-56-checkpoint
+bash production-scenarios/run.sh 56
+```
+
+Open [the incident board](http://127.0.0.1:20990). Compare the operation evidence across 8 seconds of baseline, 35 seconds of incident and 12 seconds of recovery. Ctrl-C stops the board. In IntelliJ, inspect `exercise` with `bad` true and false. This bounded Java model uses fictional inputs. The runner automatically restores the control path. Real infrastructure is unchanged.
+
+<details>
+<summary>Reveal investigation and recovery guide</summary>
+
+## Investigate
+
+1. **PREDICTED evidence to investigate** — Compare delivery receipts with committed positions. Check the crash boundary relative to acknowledgement.
+2. **Dynatrace with production instrumentation** — Trace the producer and consumer separately. Match message IDs in logs to topic offsets and downstream acknowledgements. Use the same incident window and inspect the specific signals above. The local model does not send telemetry.
+3. **Mitigation to evaluate** — Recover missing operations with an idempotent replay and move commits after successful processing.
+4. **Recovery criteria** — A crash before processing leaves the event eligible for retry and delivery reconciles.
+
+## Debrief
+
+Why can a healthy lag graph coexist with lost work? State a rollback trigger, the evidence you would preserve and a prevention action with an owner. Separate what the model demonstrates from the production checks you still need.
+
+</details>
