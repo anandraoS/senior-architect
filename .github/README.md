@@ -1,6 +1,6 @@
 # 31 · A malformed event blocks progress
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-31-poison-record/production-scenarios/31-poison-record/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-31-poison-record/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-31-poison-record/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-31-poison-record/production-scenarios/31-poison-record/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-31-poison-record/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-31-poison-record/production-scenarios/MONITORING.md)
 
 **Customer report** — One consumer repeatedly logs the same offset while other partitions advance.
 
