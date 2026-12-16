@@ -1,6 +1,6 @@
 # 03 · Worker repeatedly exits and restarts
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-03-restart-loop/production-scenarios/03-restart-loop/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-03-restart-loop/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-03-restart-loop/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-03-restart-loop/production-scenarios/03-restart-loop/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-03-restart-loop/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-03-restart-loop/production-scenarios/MONITORING.md)
 
 **Customer report** — A new release keeps losing its background worker.
 
