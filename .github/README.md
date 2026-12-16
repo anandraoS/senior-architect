@@ -1,6 +1,6 @@
 # 19 · A predicate bypasses an existing index
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-19-query-plan/production-scenarios/19-query-plan/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-19-query-plan/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-19-query-plan/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-19-query-plan/production-scenarios/19-query-plan/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-19-query-plan/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-19-query-plan/production-scenarios/MONITORING.md)
 
 **Customer report** — Search slows after a change to the filter expression.
 
