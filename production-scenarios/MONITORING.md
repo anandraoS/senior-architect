@@ -2,9 +2,15 @@
 
 [Manager guide](INCIDENT-GUIDE.md) · [Project index](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios)
 
+## Reading the comparison
+
+The bottom strip marks fault signatures in orange. Counts include errors and case-specific evidence such as incorrect balances, scan plans or delivery gaps. Case 67 measures failure masking. An accurately reported 503 for the declined operation is a healthy monitoring outcome in that case. The Problem card retains an affected probe even if subsequent requests succeed.
+
+The recovered label requires a clean baseline, at least one incident signature and five consecutive clean probes at the end. The time shown starts at the first recovery sample and measures the delay until the final continuous clean run. A zero means the first recovery sample was already clear. The circuit breaker and queue may take several probes to settle. These are lab criteria. Use the business verification steps before concluding a production incident.
+
 ## Local browser board
 
-Start a project, then open [the incident board](http://127.0.0.1:20990). Only one lab should run at a time. The board reads GET /samples once per second. It shows internal synthetic probes and their observed duration, status, process CPU relative to a core, heap, thread count and exercise-specific evidence. The HTTP server serves the dashboard independently. Lab statuses describe probe outcomes, not actual gateway responses. Background threads can push CPU over 100% of one core.
+Start a project, then open [the incident board](http://127.0.0.1:20990). Run only one live HTTP dashboard at a time. The batch runner skips the HTTP listener. The board reads GET /samples once per second. It shows internal synthetic probes and their observed duration, status, process CPU relative to a core, heap, thread count and exercise-specific evidence. The HTTP server serves the dashboard independently. Lab statuses describe probe outcomes, not actual gateway responses. Background threads can push CPU over 100% of one core.
 
 Read the evidence lines and compare the three phases. The sample counter restarts per phase. Each experiment restores a healthy code path automatically. This is a control comparison, not proof of a fix in your production environment. Heap can remain high until collection, counters may be cumulative and short-window percentiles are noisy. For short-lived worker pools inspect live thread dumps during the incident, since the thread card samples after each probe.
 

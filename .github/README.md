@@ -1,6 +1,6 @@
 # 27 · Sequential calls exhaust the request budget
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-27-deadline-budget/production-scenarios/27-deadline-budget/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-27-deadline-budget/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-27-deadline-budget/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-27-deadline-budget/production-scenarios/27-deadline-budget/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-27-deadline-budget/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-27-deadline-budget/production-scenarios/MONITORING.md)
 
 **Customer report** — Every dependency meets its individual target but checkout still times out.
 
