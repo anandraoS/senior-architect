@@ -1,6 +1,6 @@
 # 28 · Peer resets a TCP connection
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-28-connection-reset/production-scenarios/28-connection-reset/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-28-connection-reset/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-28-connection-reset/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-28-connection-reset/production-scenarios/28-connection-reset/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-28-connection-reset/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-28-connection-reset/production-scenarios/MONITORING.md)
 
 **Customer report** — Some calls fail before the service returns any HTTP response.
 
