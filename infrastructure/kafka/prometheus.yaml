@@ -8,3 +8,11 @@ scrape_configs:
   - job_name: weekly-events
     static_configs:
       - targets: ["event-metrics:9405"]
+  - job_name: lag-lab
+    scrape_interval: 1s
+    scrape_timeout: 900ms
+    dns_sd_configs:
+      - names: ["lag-lab"]
+        type: A
+        port: 9406
+        refresh_interval: 2s

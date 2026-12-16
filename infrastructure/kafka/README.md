@@ -65,3 +65,7 @@ The check requires all nine event types and zero observed lag for senior-week01 
 This is asynchronous lab telemetry. A bounded queue protects HTTP requests. Successful broker writes use idempotence and all available replica acknowledgements. A failed send, saturation or process exit can lose events. There is no atomic database/Kafka transaction or production outbox. Consumers classify events into Micrometer counters (weekly.kafka.consumed), then commit offsets per batch. A retry may recount a batch. Look for "Consumed topic=" and "Kafka publication failed" in the application logs. The metrics process reads partitions directly without committing any application offsets.
 
 For a focused replay test, stop both Week 08 applications and keep other writers off the ledger topic. With Kafka enabled and the Week 08 jars built, run `bash infrastructure/kafka/check-replay.sh`. It starts a temporary memory-backed instance, submits one new command, one replay and one conflict, then checks that the end offset advanced by exactly one. It stops that instance and leaves the test event in Kafka.
+
+## Consumer lag experiment
+
+[Run the isolated 100,000-record lab](lag-lab/README.md) to compare one consumer with six and inspect the backlog in Grafana.

@@ -33,6 +33,11 @@ services:
       KAFKA_CLUSTERS_0_NAME: senior-architect
       KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
       JAVA_TOOL_OPTIONS: -Xmx384m
+  lag-lab:
+    profiles: ["lab"]
+    build: ./lag-lab
+    depends_on: [kafka]
+    restart: "no"
   event-metrics:
     build: ./event-metrics
     restart: unless-stopped
