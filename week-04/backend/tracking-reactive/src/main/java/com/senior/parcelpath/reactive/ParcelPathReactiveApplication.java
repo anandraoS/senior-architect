@@ -19,6 +19,7 @@ import tools.jackson.databind.json.JsonMapper;
  * no TLS (known defect 4). The courier ETA call is a genuinely nonblocking dependency (WebClient), so a slow courier holds a
  * subscription, not a thread. GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class})
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class ParcelPathReactiveApplication {

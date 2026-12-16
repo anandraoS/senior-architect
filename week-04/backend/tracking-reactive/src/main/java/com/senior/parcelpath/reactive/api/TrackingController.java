@@ -28,6 +28,9 @@ import reactor.core.publisher.Mono;
 @RequestMapping("/api/v1/parcels")
 public class TrackingController {
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private lab.events.BusinessEvents events;
+
     private final TrackingService trackingService;
     private final JsonResponses responses;
 
@@ -39,7 +42,9 @@ public class TrackingController {
     /** {@code GET /api/v1/parcels/{id}/tracking}. */
     @GetMapping("/{id}/tracking")
     public Mono<ResponseEntity<String>> tracking(@PathVariable("id") String id) {
-        return Mono.fromSupplier(() -> responses.noStore(trackingService.tracking(RequestValidation.parcelId(id))));
+        return Mono.fromSupplier(() -> responses.noStore(trackingService.tracking(RequestValidation.parcelId(id))))
+                .doOnNext(reply -> events.publish("ParcelTracked", "parcelId", reply.getBody(),
+                        "parcelId", "status", "eventCount"));
     }
 
     /** {@code GET /api/v1/parcels/{id}/history?limit=&cursor=}. */

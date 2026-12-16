@@ -1,0 +1,65 @@
+name: senior-kafka
+services:
+  kafka:
+    image: apache/kafka:4.1.1
+    restart: unless-stopped
+    ports: ["127.0.0.1:9092:9092", "127.0.0.1:9404:9404"]
+    environment:
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: INTERNAL://:29092,EXTERNAL://:9092,CONTROLLER://:29093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:29092,EXTERNAL://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:29093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_LOG_DIRS: /tmp/kraft-combined-logs
+      KAFKA_HEAP_OPTS: -Xms256m -Xmx512m
+      KAFKA_OPTS: -javaagent:/metrics/exporter.jar=9404:/metrics/jmx.yaml
+    volumes:
+      - records:/tmp/kraft-combined-logs
+      - ./exporter.jar:/metrics/exporter.jar:ro
+      - ./jmx.yaml:/metrics/jmx.yaml:ro
+  ui:
+    image: ghcr.io/kafbat/kafka-ui:v1.4.2
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      KAFKA_CLUSTERS_0_NAME: senior-architect
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:29092
+      JAVA_TOOL_OPTIONS: -Xmx384m
+  event-metrics:
+    build: ./event-metrics
+    restart: unless-stopped
+    depends_on: [kafka]
+    volumes:
+      - ./topics.txt:/app/topics.txt:ro
+  prometheus:
+    image: prom/prometheus:v3.8.1
+    restart: unless-stopped
+    ports: ["127.0.0.1:9090:9090"]
+    volumes:
+      - ./prometheus.yaml:/etc/prometheus/prometheus.yml:ro
+      - series:/prometheus
+  grafana:
+    image: grafana/grafana:12.3.1
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Generate .env first}
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/dashboards/kafka.json
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+      - dashboards:/var/lib/grafana
+volumes:
+  records:
+  series:
+  dashboards:

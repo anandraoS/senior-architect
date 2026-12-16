@@ -33,6 +33,11 @@
 
     <dependencies>
         <dependency>
+            <groupId>org.apache.kafka</groupId>
+            <artifactId>kafka-clients</artifactId>
+            <version>3.9.2</version>
+        </dependency>
+        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
@@ -85,6 +90,17 @@
                 <artifactId>build-helper-maven-plugin</artifactId>
                 <version>3.6.0</version>
                 <executions>
+                    <execution>
+                        <id>weekly-kafka</id>
+                        <phase>generate-sources</phase>
+                        <goals><goal>add-source</goal></goals>
+                        <configuration>
+                            <sources>
+                                <source>${project.basedir}/../../../00-foundation/shared/kafka/common</source>
+                                <source>${project.basedir}/../../../00-foundation/shared/kafka/mvc</source>
+                            </sources>
+                        </configuration>
+                    </execution>
                     <execution>
                         <id>add-shared-contract-tests</id>
                         <phase>generate-test-sources</phase>

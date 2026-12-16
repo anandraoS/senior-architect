@@ -12,6 +12,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
  * the flaws are pinned by {@code CrudFlawTest}; they must never be "fixed". Component scanning wires the whole tree.
  * GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class CrudApplication {

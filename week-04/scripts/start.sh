@@ -215,6 +215,9 @@ fi
 
 # ---- 9. the JVM command: only non-secret flags (arrays are never empty: bash 3.2 fails on an empty array under set -u)
 JVM_OPTS=("-Xmx$HEAP")
+if [ -f "$PROJECT_DIR/.run/kafka.enabled" ]; then
+  JVM_OPTS+=("-Dlab.kafka.enabled=true")
+fi
 APP_ARGS=("--parcelpath.lab.enabled=$LAB" "--parcelpath.courier.base-url=$COURIER_BASE")
 if [ "$RUNTIME" != "reactive" ]; then
   if [ "$RUNTIME" = "mvc-virtual" ]; then

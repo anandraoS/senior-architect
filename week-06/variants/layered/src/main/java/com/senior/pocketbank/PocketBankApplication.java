@@ -12,6 +12,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
  * finds the four layer packages {@code web}, {@code service}, {@code repository} and {@code config}; {@code model}
  * holds passive data and exceptions. GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class PocketBankApplication {

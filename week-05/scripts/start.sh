@@ -187,6 +187,9 @@ chmod 600 "$ADMIN_TOKEN_FILE"
 
 # ---- 7. the JVM command: only non-secret settings (arrays are never empty: bash 3.2 fails on an empty array under set -u)
 JVM_OPTS=("-Xmx$HEAP")
+if [ -f "$PROJECT_DIR/.run/kafka.enabled" ]; then
+  JVM_OPTS+=("-Dlab.kafka.enabled=true")
+fi
 APP_ARGS=("--payplay.engine=$OPT_ENGINE" "--payplay.routing=$OPT_ROUTING" "--payplay.providers.enabled=$OPT_PROVIDERS" "--payplay.lab.enabled=$OPT_LAB")
 if [ -n "$OPT_TIMEOUT" ]; then APP_ARGS+=("--payplay.provider.timeout-ms=$OPT_TIMEOUT"); fi
 if [ -n "$OPT_MINAGE" ]; then APP_ARGS+=("--payplay.reconcile.min-age-ms=$OPT_MINAGE"); fi

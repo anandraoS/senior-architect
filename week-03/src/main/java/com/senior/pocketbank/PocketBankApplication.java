@@ -9,6 +9,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
  * retry and idempotency against a real PostgreSQL (and, as a variant, a MongoDB replica set). Every account, holder and amount
  * is invented; all money is simulated. GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class PocketBankApplication {

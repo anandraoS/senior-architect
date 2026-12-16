@@ -93,6 +93,9 @@ printf '%s' "$TOKEN" > "$RUN_DIR/admin-token"
 chmod 600 "$RUN_DIR/admin-token"
 
 JVM_OPTS=("-Xms$HEAP" "-Xmx$HEAP")
+if [ -f "$PROJECT_DIR/.run/kafka.enabled" ]; then
+  JVM_OPTS+=("-Dlab.kafka.enabled=true")
+fi
 if [ "$GC" = "zgc" ]; then
   JVM_OPTS+=("-XX:+UseZGC" "-XX:+ZGenerational")
 else

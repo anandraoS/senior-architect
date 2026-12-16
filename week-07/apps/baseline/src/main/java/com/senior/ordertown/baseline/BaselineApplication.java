@@ -12,6 +12,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * whole tree. The modular app instead has five modules with a public API package and a private {@code internal} package per
  * module, and a rule-checked list of allowed dependencies. GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 public class BaselineApplication {
 

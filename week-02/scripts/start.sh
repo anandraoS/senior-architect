@@ -166,6 +166,9 @@ DBPW="$(cat "$RUN_DIR/db-app-password")"
 [ -n "$DBPW" ] || die "empty .run/db-app-password: run 'bash scripts/reset.sh --yes' and start again"
 
 JVM_OPTS=("-Xms$HEAP" "-Xmx$HEAP" "-XX:+UseG1GC")
+if [ -f "$PROJECT_DIR/.run/kafka.enabled" ]; then
+  JVM_OPTS+=("-Dlab.kafka.enabled=true")
+fi
 if [ "$VTHREADS" = "true" ]; then JVM_OPTS+=("-Dspring.threads.virtual.enabled=true"); fi
 if [ -n "$CARRIERS" ]; then
   JVM_OPTS+=("-Djdk.virtualThreadScheduler.parallelism=$CARRIERS" "-Djdk.virtualThreadScheduler.maxPoolSize=$CARRIERS")

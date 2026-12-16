@@ -10,6 +10,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
  * {@code spring.threads.virtual.enabled} (the runtime modes {@code mvc-platform} and {@code mvc-virtual}). Every parcel, courier
  * and city is fictional. GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class ParcelPathMvcApplication {

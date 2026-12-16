@@ -169,6 +169,9 @@ if [ "$EFF_PERSISTENCE" = "mongo" ]; then
 fi
 
 JVM_OPTS=("-Xms$HEAP" "-Xmx$HEAP" "-XX:+UseG1GC")
+if [ -f "$PROJECT_DIR/.run/kafka.enabled" ]; then
+  JVM_OPTS+=("-Dlab.kafka.enabled=true")
+fi
 if [ -n "$JFR" ]; then
   JVM_OPTS+=("-XX:StartFlightRecording=name=pocketbank,filename=$JFR,settings=profile,dumponexit=true,jdk.InitialEnvironmentVariable#enabled=false")
 fi

@@ -13,6 +13,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
  * module contributes its own {@code @Component} classes and the platform collects what it needs through the shared-kernel
  * ports ({@code EventSubscriber}, {@code Resettable}). HTTP listens on 127.0.0.1:20701. GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class OrderTownApplication {

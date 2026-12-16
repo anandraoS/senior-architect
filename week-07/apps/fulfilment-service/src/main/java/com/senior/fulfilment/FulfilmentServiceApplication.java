@@ -9,6 +9,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
  * Role: application class, the only class in the root package. The service shares no code with the monolith (own shipment
  * rules, own strict JSON reader); the shared contract tests are what keeps the two copies honest. GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class FulfilmentServiceApplication {

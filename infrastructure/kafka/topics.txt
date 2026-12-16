@@ -1,0 +1,8 @@
+week01.book-searched
+week02.order-created
+week03.money-transferred
+week04.parcel-tracked
+week05.payment-completed
+week06.transfer-posted
+week07.order-confirmed
+week08.ledger-events

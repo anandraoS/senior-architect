@@ -181,6 +181,9 @@ abort_start() {
 # ---- 6. the JVM command: only non-secret settings (arrays are never empty: bash 3.2 fails on an empty array under set -u)
 JAR_FILE="$(jar_rel "$APP")"
 JVM_OPTS=("-Xmx$HEAP")
+if [ -f "$PROJECT_DIR/.run/kafka.enabled" ]; then
+  JVM_OPTS+=("-Dlab.kafka.enabled=true")
+fi
 APP_ARGS=("--server.port=$PORT" "--server.address=127.0.0.1" "--coinledger.lab.enabled=$OPT_LAB")
 if [ "$APP" = "eventsourced" ]; then
   APP_ARGS+=("--coinledger.storage=$STORAGE")

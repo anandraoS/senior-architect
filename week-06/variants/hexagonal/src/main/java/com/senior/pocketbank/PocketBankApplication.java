@@ -8,6 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * container: every collaborator is wired in the {@code bootstrap} package (the composition root), so the application core
  * never learns which adapter or which transaction mechanism it runs with. GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 public class PocketBankApplication {
 

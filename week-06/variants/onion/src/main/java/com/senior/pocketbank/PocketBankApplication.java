@@ -11,6 +11,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
  * scanning below it finds the outer rings (infrastructure); the inner rings ({@code core}, {@code application}) carry no
  * framework annotation at all and are created by {@code infrastructure.config.AppConfig}.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class PocketBankApplication {

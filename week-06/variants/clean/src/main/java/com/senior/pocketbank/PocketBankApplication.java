@@ -11,6 +11,7 @@ import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
  * <p>This class only starts the container. Every collaborator is wired in {@code framework.config.WiringConfig}, so the two
  * inner rings never learn which web stack or which persistence runs around them. GENERATED / NOT EXECUTED.
  */
+@org.springframework.context.annotation.Import({lab.events.BusinessEvents.class, lab.events.BusinessEventAdvice.class})
 @SpringBootApplication
 @ConfigurationPropertiesScan
 public class PocketBankApplication {
