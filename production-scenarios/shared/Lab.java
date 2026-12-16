@@ -51,7 +51,8 @@ abstract class Lab {
     static long pid = ProcessHandle.current().pid();
     static void serve() throws Exception {
         var web = HttpServer.create(new InetSocketAddress("127.0.0.1",20990),8);
-        byte[] html=Files.readAllBytes(Path.of("shared/dashboard.html"));
+        byte[] html=Files.readString(Path.of("shared/dashboard.html"))
+                .replace("/* INLINE_FAULTS */", Files.readString(Path.of("shared/faults.js"))).getBytes(UTF_8);
         web.createContext("/", x -> {
             String path=x.getRequestURI().getPath();
             if (!"GET".equals(x.getRequestMethod()) || !(path.equals("/") || path.equals("/samples"))) {
