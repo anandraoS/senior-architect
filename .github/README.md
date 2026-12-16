@@ -1,6 +1,6 @@
 # 36 · One node rejects valid time-bound requests
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-36-clock-skew/production-scenarios/36-clock-skew/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-36-clock-skew/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-36-clock-skew/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-36-clock-skew/production-scenarios/36-clock-skew/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-36-clock-skew/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-36-clock-skew/production-scenarios/MONITORING.md)
 
 **Customer report** — Signed requests fail intermittently on one replica.
 
