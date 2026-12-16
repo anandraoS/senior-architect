@@ -1,6 +1,6 @@
 # 32 · A retry applies the same event twice
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-32-duplicate-delivery/production-scenarios/32-duplicate-delivery/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-32-duplicate-delivery/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-32-duplicate-delivery/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-32-duplicate-delivery/production-scenarios/32-duplicate-delivery/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-32-duplicate-delivery/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-32-duplicate-delivery/production-scenarios/MONITORING.md)
 
 **Customer report** — A customer reports a double debit despite successful HTTP responses.
 
