@@ -1,6 +1,6 @@
 # 04 · Request thread pool exhausted
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-04-thread-starvation/production-scenarios/04-thread-starvation/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-04-thread-starvation/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-04-thread-starvation/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-04-thread-starvation/production-scenarios/04-thread-starvation/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-04-thread-starvation/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-04-thread-starvation/production-scenarios/MONITORING.md)
 
 **Customer report** — Customers queue behind long-running work despite low CPU.
 
