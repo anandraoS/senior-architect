@@ -1,0 +1,35 @@
+# 49 · Read-after-write inconsistency
+
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-49-replica-lag/production-scenarios/49-replica-lag/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-49-replica-lag/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-49-replica-lag/production-scenarios/MONITORING.md)
+
+**Customer report** — A new order disappears briefly after successful checkout.
+
+**Manager decision** — Why might a refresh hide the problem? Name the affected cohort, incident owner and next update time. Identify one observation that would rule out your leading hypothesis.
+
+## Reproduce locally
+
+With Java 21 and Bash, run from a clean checkout. Skip the first two lines on the index branch.
+
+```bash
+git fetch origin
+git switch codex/incident-49-replica-lag
+bash production-scenarios/run.sh 49
+```
+
+Open [the incident board](http://127.0.0.1:20990). Compare the operation evidence across 8 seconds of baseline, 35 seconds of incident and 12 seconds of recovery. Ctrl-C stops the board. In IntelliJ, inspect `exercise` with `bad` true and false. This bounded Java model uses fictional inputs. The runner automatically restores the control path. Real infrastructure is unchanged.
+
+<details>
+<summary>Reveal investigation and recovery guide</summary>
+
+## Investigate
+
+1. **PREDICTED evidence to investigate** — Compare committed primary version with the replica replay position used by that customer. Check replication delay.
+2. **Dynatrace with production instrumentation** — Distributed traces → database calls. Compare read and write destinations, then reconcile affected IDs against the authoritative ledger. Use the same incident window and inspect the specific signals above. The local model does not send telemetry.
+3. **Mitigation to evaluate** — Route consistency-sensitive reads to the primary within its capacity or wait for the write position with a deadline.
+4. **Recovery criteria** — A read following a successful write sees at least that version.
+
+## Debrief
+
+Why might a refresh hide the problem? State a rollback trigger, the evidence you would preserve and a prevention action with an owner. Separate what the model demonstrates from the production checks you still need.
+
+</details>
