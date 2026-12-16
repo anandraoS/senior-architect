@@ -1,6 +1,6 @@
 # 12 · Malformed configuration breaks a release
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
 
 **Customer report** — Only the new deployment rejects traffic during initialization.
 

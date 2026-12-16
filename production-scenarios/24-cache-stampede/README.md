@@ -1,6 +1,6 @@
 # 24 · Simultaneous cache misses overwhelm the origin
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
 
 **Customer report** — A traffic spike follows the expiry of one popular item.
 

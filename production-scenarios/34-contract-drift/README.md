@@ -1,6 +1,6 @@
 # 34 · A rolling release breaks older clients
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
 
 **Customer report** — Some clients fail only when routed to a new instance.
 

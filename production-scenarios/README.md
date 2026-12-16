@@ -1,10 +1,21 @@
 # Production scenarios · incident manager’s index
 
-**36 projects** · Java 21 · one local browser dashboard · one dedicated branch per exercise
+**72 projects** · Java 21 · one local browser dashboard · one dedicated branch per exercise
 
 [Start with the incident guide](INCIDENT-GUIDE.md) · [Dynatrace, JVM, SQL and Grafana walkthrough](MONITORING.md)
 
+## Solve all 72
+
+On the index branch run `python3 production-scenarios/practice.py` with Python 3.9 or newer. You get a customer report before the diagnosis. Answer five questions, compare your response with the guide and score yourself. Credit each specific, defensible answer once. Only 5/5 marks a case solved. The next draw prefers unseen cases and then retries. Use `python3 production-scenarios/practice.py status` for remaining IDs or append an ID such as `37` to practice a particular case.
+
+Only IDs, attempt counts and latest scores are saved in ignored `production-scenarios/.run/progress.json`. Use fictional answers. After scoring, run the project and check whether its evidence supports your diagnosis. Rehearse a one-minute update with impact, owner, mitigation and next checkpoint.
+
 ## Choose by symptom
+
+- **Infrastructure and capacity** — 37–44. **Network and gateway** — 45–48.
+- **Incorrect business results** — 49–55. **Event processing and compensation** — 56–60.
+- **Scheduled work** — 61–64. **Monitoring blind spots** — 65–68.
+- **Disaster recovery, failover and error budgets** — 69–72.
 
 - **High CPU** — 01 and 10. **Unresponsive API** — 02, 04, 08, 09 and 27.
 - **Restarting or unavailable** — 03 and 11–13. **High thread usage** — 04, 08, 09 and 35.
@@ -66,3 +77,39 @@ Java 21 JDK and Bash are required. The six PostgreSQL projects also require the 
 | 34 | [A rolling release breaks older clients](https://github.com/anandraoS/senior-architect/tree/codex/incident-34-contract-drift/production-scenarios/34-contract-drift) | Some clients fail only when routed to a new instance. | Local model |
 | 35 | [A batch tenant consumes shared capacity](https://github.com/anandraoS/senior-architect/tree/codex/incident-35-noisy-neighbor/production-scenarios/35-noisy-neighbor) | Small interactive orders queue behind one tenant's import. | Local model |
 | 36 | [One node rejects valid time-bound requests](https://github.com/anandraoS/senior-architect/tree/codex/incident-36-clock-skew/production-scenarios/36-clock-skew) | Signed requests fail intermittently on one replica. | Local model |
+| 37 | [Disk space exhaustion](https://github.com/anandraoS/senior-architect/tree/codex/incident-37-disk-full/production-scenarios/37-disk-full) | Invoice exports stop while order creation still works. | Local model |
+| 38 | [File count limit reached](https://github.com/anandraoS/senior-architect/tree/codex/incident-38-inode-pressure/production-scenarios/38-inode-pressure) | New uploads fail despite plenty of free disk space. | Local model |
+| 39 | [Container throttling below node capacity](https://github.com/anandraoS/senior-architect/tree/codex/incident-39-cpu-quota/production-scenarios/39-cpu-quota) | Response times spike on one replica although node CPU is low. | Local model |
+| 40 | [Container memory limit exceeded outside the heap](https://github.com/anandraoS/senior-architect/tree/codex/incident-40-oom-termination/production-scenarios/40-oom-termination) | A file processing worker restarts even though heap use is stable. | Local model |
+| 41 | [Autoscaler requests unschedulable replicas](https://github.com/anandraoS/senior-architect/tree/codex/incident-41-pending-pods/production-scenarios/41-pending-pods) | Scaling reports more replicas but the queue keeps growing. | Local model |
+| 42 | [Startup exceeds liveness budget](https://github.com/anandraoS/senior-architect/tree/codex/incident-42-probe-loop/production-scenarios/42-probe-loop) | A release never becomes available on cold nodes. | Local model |
+| 43 | [Rolling update removes too much capacity](https://github.com/anandraoS/senior-architect/tree/codex/incident-43-rollout-capacity/production-scenarios/43-rollout-capacity) | Errors appear during every deployment and clear afterwards. | Local model |
+| 44 | [Single-zone dependency failure](https://github.com/anandraoS/senior-architect/tree/codex/incident-44-zone-loss/production-scenarios/44-zone-loss) | One region loses checkout while other operations remain healthy. | Local model |
+| 45 | [Stale name resolution after cutover](https://github.com/anandraoS/senior-architect/tree/codex/incident-45-dns-stale/production-scenarios/45-dns-stale) | Some application instances still call a retired destination. | Local model |
+| 46 | [Expired certificate on one listener](https://github.com/anandraoS/senior-architect/tree/codex/incident-46-certificate-expiry/production-scenarios/46-certificate-expiry) | A fraction of mobile clients fail before any API trace appears. | Local model |
+| 47 | [Idle connection lifetime mismatch](https://github.com/anandraoS/senior-architect/tree/codex/incident-47-stale-keepalive/production-scenarios/47-stale-keepalive) | The first call after a quiet period fails and a retry works. | Local model |
+| 48 | [Gateway body limit mismatch](https://github.com/anandraoS/senior-architect/tree/codex/incident-48-gateway-size/production-scenarios/48-gateway-size) | Only larger product imports are rejected after a gateway migration. | Local model |
+| 49 | [Read-after-write inconsistency](https://github.com/anandraoS/senior-architect/tree/codex/incident-49-replica-lag/production-scenarios/49-replica-lag) | A new order disappears briefly after successful checkout. | Local model |
+| 50 | [Concurrent writes overwrite each other](https://github.com/anandraoS/senior-architect/tree/codex/incident-50-lost-update/production-scenarios/50-lost-update) | Two successful credits leave an incorrect balance. | Local model |
+| 51 | [Inventory oversold under concurrency](https://github.com/anandraoS/senior-architect/tree/codex/incident-51-double-booking/production-scenarios/51-double-booking) | Two customers receive confirmation for the final item. | Local model |
+| 52 | [Order saved but event never published](https://github.com/anandraoS/senior-architect/tree/codex/incident-52-partial-commit/production-scenarios/52-partial-commit) | Paid orders are missing from downstream fulfilment. | Local model |
+| 53 | [Offset pagination skips or repeats rows](https://github.com/anandraoS/senior-architect/tree/codex/incident-53-pagination-gaps/production-scenarios/53-pagination-gaps) | A customer export contains duplicates during concurrent inserts. | Local model |
+| 54 | [Rounding policy mismatch](https://github.com/anandraoS/senior-architect/tree/codex/incident-54-rounding/production-scenarios/54-rounding) | Ledger and settlement totals differ by small amounts. | Local model |
+| 55 | [Old writer meets a new mandatory column](https://github.com/anandraoS/senior-architect/tree/codex/incident-55-schema-migration/production-scenarios/55-schema-migration) | Only older workers fail to save records after a database release. | Local model |
+| 56 | [Consumer commits before processing completes](https://github.com/anandraoS/senior-architect/tree/codex/incident-56-checkpoint/production-scenarios/56-checkpoint) | A missing notification is reported even though consumer lag is zero. | Local model |
+| 57 | [Processing exceeds the poll interval](https://github.com/anandraoS/senior-architect/tree/codex/incident-57-rebalance/production-scenarios/57-rebalance) | Consumers keep rejoining the group and processing slows sharply. | Local model |
+| 58 | [Backlog ages beyond retention](https://github.com/anandraoS/senior-architect/tree/codex/incident-58-retention-gap/production-scenarios/58-retention-gap) | An offline consumer cannot retrieve the start of its backlog. | Local model |
+| 59 | [One invalid item rolls back a complete batch](https://github.com/anandraoS/senior-architect/tree/codex/incident-59-batch-failure/production-scenarios/59-batch-failure) | Valid payments stay pending behind one invalid instruction. | Local model |
+| 60 | [Failed saga compensation leaves stock reserved](https://github.com/anandraoS/senior-architect/tree/codex/incident-60-compensation/production-scenarios/60-compensation) | Cancelled payments leave inventory unavailable. | Local model |
+| 61 | [A scheduled local time disappears](https://github.com/anandraoS/senior-architect/tree/codex/incident-61-dst-gap/production-scenarios/61-dst-gap) | One region misses its March settlement run. | Local model |
+| 62 | [A second import starts before the first finishes](https://github.com/anandraoS/senior-architect/tree/codex/incident-62-job-overlap/production-scenarios/62-job-overlap) | Nightly imports slow down and overwrite recent changes. | Local model |
+| 63 | [Late arrivals fall behind a watermark](https://github.com/anandraoS/senior-architect/tree/codex/incident-63-late-data/production-scenarios/63-late-data) | Yesterday’s totals exclude orders that arrived overnight. | Local model |
+| 64 | [Two scheduler replicas claim one payout](https://github.com/anandraoS/senior-architect/tree/codex/incident-64-duplicate-trigger/production-scenarios/64-duplicate-trigger) | Payout files arrive twice after scaling up. | Local model |
+| 65 | [Sampling hides failed requests](https://github.com/anandraoS/senior-architect/tree/codex/incident-65-trace-bias/production-scenarios/65-trace-bias) | Support sees failures that never appear in trace search. | Local model |
+| 66 | [Unique metric labels exhaust a series budget](https://github.com/anandraoS/senior-architect/tree/codex/incident-66-series-limit/production-scenarios/66-series-limit) | Monitoring drops new services as order traffic increases. | Local model |
+| 67 | [Transport success masks business failure](https://github.com/anandraoS/senior-architect/tree/codex/incident-67-false-success/production-scenarios/67-false-success) | Customers cannot place orders while availability remains green. | Local model |
+| 68 | [A blocked log sink stalls request threads](https://github.com/anandraoS/senior-architect/tree/codex/incident-68-log-pressure/production-scenarios/68-log-pressure) | API latency jumps during verbose diagnostic logging. | Local model |
+| 69 | [Restore point misses the data loss objective](https://github.com/anandraoS/senior-architect/tree/codex/incident-69-backup-age/production-scenarios/69-backup-age) | Recovered balances omit recent transactions. | Local model |
+| 70 | [Restore throughput misses the recovery deadline](https://github.com/anandraoS/senior-architect/tree/codex/incident-70-restore-deadline/production-scenarios/70-restore-deadline) | A regional restore is progressing but customers still cannot log in. | Local model |
+| 71 | [Failover overwhelms the surviving region](https://github.com/anandraoS/senior-architect/tree/codex/incident-71-failover-overload/production-scenarios/71-failover-overload) | A second region becomes unreliable after traffic shifts. | Local model |
+| 72 | [A small error rate consumes the monthly allowance](https://github.com/anandraoS/senior-architect/tree/codex/incident-72-budget-burn/production-scenarios/72-budget-burn) | Intermittent checkout errors persist through several releases. | Local model |
