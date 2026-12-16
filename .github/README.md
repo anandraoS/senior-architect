@@ -1,6 +1,6 @@
 # 35 · A batch tenant consumes shared capacity
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-35-noisy-neighbor/production-scenarios/35-noisy-neighbor/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-35-noisy-neighbor/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-35-noisy-neighbor/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-35-noisy-neighbor/production-scenarios/35-noisy-neighbor/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-35-noisy-neighbor/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-35-noisy-neighbor/production-scenarios/MONITORING.md)
 
 **Customer report** — Small interactive orders queue behind one tenant's import.
 
