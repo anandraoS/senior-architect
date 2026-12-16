@@ -1,6 +1,6 @@
 # 34 · A rolling release breaks older clients
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-34-contract-drift/production-scenarios/34-contract-drift/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-34-contract-drift/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-34-contract-drift/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-34-contract-drift/production-scenarios/34-contract-drift/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-34-contract-drift/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-34-contract-drift/production-scenarios/MONITORING.md)
 
 **Customer report** — Some clients fail only when routed to a new instance.
 
