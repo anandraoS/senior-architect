@@ -32,6 +32,7 @@ def build():
     cases = [capture(p.parent) for p in sorted(Path(".").glob("[0-9][0-9]-*/Scenario.java"))]
     data = json.dumps(cases, separators=(",", ":")).replace("<", "\\u003c")
     template = Path("shared/dashboard.html").read_text(encoding="utf-8")
+    template = template.replace("/* INLINE_FAULTS */", Path("shared/faults.js").read_text(encoding="utf-8"))
     page = template.replace("const archive = null;", "const archive = " + data + ";", 1)
     output = Path(".run/dashboard.html")
     tmp = output.with_suffix(".tmp")
