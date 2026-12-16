@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Run one incident with shared services. Use 0 to stop the lab and services."""
+import fcntl
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import signal
+import subprocess as sp
+import sys
+import time
+from urllib.error import URLError
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parent
+STACK = ROOT.parent / "infrastructure/kafka"
+COMPOSE = ["docker", "compose", "-f", str(STACK / "compose.yaml")]
+SERVICES = ["kafka", "ui", "event-metrics", "incident-metrics", "prometheus", "grafana"]
+DB = "phonerush-w02-db"
+BOARD = "http://127.0.0.1:20990"
+GRAFANA = "http://127.0.0.1:3000"
+STATE = ROOT / ".run/launcher.json"
+
+
+def read(url):
+    try:
+        with urlopen(url, timeout=3) as response:
+            return response.read().decode()
+    except (OSError, URLError):
+        return ""
+
+
+def containers():
+    return set(sp.check_output(["docker", "ps", "--format", "{{.Names}}"], text=True).splitlines())
+
+
+def owned(pid, name):
+    command = sp.run(["ps", "-p", str(pid), "-o", "command="],
+                     text=True, stdout=sp.PIPE).stdout.strip()
+    return command.endswith(f" Lab {name} .run/{name}") and "java " in command
+
+
+def stop_lab(only_finished=False):
+    if not STATE.is_file():
+        return
+    pid, name = json.loads(STATE.read_text())
+    if owned(pid, name):
+        if only_finished and not read(BOARD + "/samples").startswith(f"{name}\tfinished\t{pid}\n"):
+            sys.exit(f"{name} is running. Wait for recovery or use scenario 0 to stop.")
+        os.kill(pid, signal.SIGTERM)
+        for _ in range(50):
+            if not owned(pid, name):
+                break
+            time.sleep(.1)
+        else:
+            sys.exit("Lab is still stopping. Retry in a moment.")
+    STATE.unlink()
+
+
+def start_services():
+    for command in ("java", "javac", "docker"):
+        if not shutil.which(command):
+            sys.exit(f"Missing {command}. Install Docker Desktop and JDK 21.")
+    sp.run(["bash", "../week-02/scripts/db-up.sh"], check=True)
+    if not (STACK / ".env").is_file() or not (STACK / "exporter.jar").is_file() or not (
+        sp.check_output(COMPOSE + ["ps", "--all", "-q", "kafka"]).strip()
+    ):
+        sp.run(["bash", str(STACK / "setup.sh")], check=True)
+    running = bool(read("http://127.0.0.1:9090/-/ready"))
+    sp.run(COMPOSE + ["up", "-d", *SERVICES], check=True)
+    if running:
+        sp.run(COMPOSE + ["exec", "-T", "prometheus", "kill", "-HUP", "1"], check=True)
+    deadline = time.monotonic() + 150
+    while time.monotonic() < deadline:
+        if (read(GRAFANA + "/api/dashboards/uid/production-incidents")
+                and read("http://127.0.0.1:8080/")
+                and "kafka_log_end_offset" in read("http://127.0.0.1:9404/metrics")):
+            result = read("http://127.0.0.1:9090/api/v1/query?query=up%7Bjob%3D%22production-incidents%22%7D")
+            if result and any(s["value"][1] == "1" for s in json.loads(result)["data"]["result"]):
+                return
+        time.sleep(2)
+    sys.exit("Service readiness timed out. Check Docker Compose logs. Use scenario 0 to stop.")
+
+
+def main():
+    if len(sys.argv) != 2 or not re.fullmatch(r"[0-9]{1,2}|stop", sys.argv[1]):
+        sys.exit("Usage: ./production-scenarios/scenario 1..72 (run one) or 0 (stop)")
+    number = 0 if sys.argv[1] == "stop" else int(sys.argv[1])
+    if number > 72:
+        sys.exit("Choose 1 through 72, or 0 to stop.")
+    os.chdir(ROOT)
+    os.umask(0o077)
+    STATE.parent.mkdir(exist_ok=True)
+    lock = (STATE.parent / "launcher.lock").open("a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        sys.exit("Another launcher command is in progress.")
+    if not number:
+        stop_lab()
+        if (STACK / ".env").exists():
+            sp.run(COMPOSE + ["stop", *SERVICES], check=True)
+        if DB in containers():
+            sp.run(["docker", "stop", DB], check=True)
+        remaining = containers().intersection({DB, *("senior-kafka-" + service + "-1" for service in SERVICES)})
+        if remaining:
+            sys.exit("Still running: " + ", ".join(sorted(remaining)))
+        print("Lab and shared services stopped. Data volumes retained.")
+        return
+    key = f"{number:02}"
+    projects = list(ROOT.glob(key + "-*/Scenario.java"))
+    if len(projects) != 1:
+        sys.exit("Use the codex/production-scenarios index branch for this ID.")
+    name = projects[0].parent.name
+    stop_lab(only_finished=True)
+    if read(BOARD + "/samples"):
+        sys.exit("Another live lab owns port 20990. Stop it before continuing.")
+    start_services()
+    log = STATE.parent / (key + ".log")
+    with log.open("w") as output:
+        lab = sp.Popen(["bash", "run.sh", key], stdin=sp.DEVNULL, stdout=output,
+                       stderr=sp.STDOUT, start_new_session=True)
+    STATE.write_text(json.dumps([lab.pid, name]))
+    for _ in range(120):
+        if lab.poll() is not None:
+            sys.exit(f"Lab exited. See {log}")
+        if read(BOARD + "/samples").startswith(name + "\t"):
+            print(f"Running {name}\nLive board  {BOARD}\nGrafana     {GRAFANA}/d/production-incidents/production-incidents-c2b7-72-rehearsals?var-scenario={key}&from=now-5m&to=now")
+            print("Stop the lab and shared services with ./production-scenarios/scenario 0")
+            return
+        time.sleep(.5)
+    sys.exit(f"Lab startup timed out. Check {log} and use scenario 0 to stop.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except sp.CalledProcessError as error:
+        sys.exit(f"Command failed ({error.returncode}). Check Docker Desktop and use scenario 0 to stop.")
