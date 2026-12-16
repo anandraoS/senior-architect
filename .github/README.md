@@ -6,6 +6,16 @@
 
 **Incident lead** — Engage the java performance lead. Establish the affected customer percentage, business operation and onset time. Ask for a healthy comparison before authorizing a change.
 
+## Run with shared services
+
+From the repository root on this incident branch or the index branch, use Docker Desktop, Python 3.9+ and JDK 21. Start this case with the shared PostgreSQL, Kafka, Kafka UI, exporters, Prometheus and Grafana services.
+
+```bash
+./production-scenarios/scenario 1
+```
+
+Follow the printed Grafana link. After recovery, use `./production-scenarios/scenario 0` to stop the lab and shared services. This disconnects other projects using those services and preserves data volumes. The manual runner below is an alternative.
+
 ## Reproduce on your Mac
 
 This exercise uses a bounded local workload. Production services, credentials and monitoring agents are unnecessary.
