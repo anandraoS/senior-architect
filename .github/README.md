@@ -1,6 +1,6 @@
 # 20 · Database work exceeds its deadline
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-20-statement-timeout/production-scenarios/20-statement-timeout/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-20-statement-timeout/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-20-statement-timeout/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-20-statement-timeout/production-scenarios/20-statement-timeout/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-20-statement-timeout/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-20-statement-timeout/production-scenarios/MONITORING.md)
 
 **Customer report** — A report fails at a repeatable duration with a query cancellation.
 
