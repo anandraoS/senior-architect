@@ -1,6 +1,6 @@
 # 02 · Requests hang while health stays green
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-02-no-response/production-scenarios/02-no-response/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-02-no-response/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-02-no-response/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-02-no-response/production-scenarios/02-no-response/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-02-no-response/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-02-no-response/production-scenarios/MONITORING.md)
 
 **Customer report** — Checkout times out while the health page keeps answering.
 
