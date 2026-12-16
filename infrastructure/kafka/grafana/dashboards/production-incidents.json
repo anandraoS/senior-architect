@@ -1,0 +1,1238 @@
+{
+  "uid": "production-incidents",
+  "title": "Production incidents · 72 rehearsals",
+  "schemaVersion": 41,
+  "refresh": "5s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "scenario",
+        "label": "Scenario",
+        "type": "custom",
+        "current": {
+          "text": "01 cpu hot loop",
+          "value": "01",
+          "selected": true
+        },
+        "query": "01 cpu hot loop : 01, 02 no response : 02, 03 restart loop : 03, 04 thread starvation : 04, 05 slow sql : 05, 06 heap retention : 06, 07 allocation churn : 07, 08 monitor contention : 08, 09 lock order : 09, 10 hot tenant : 10, 11 readiness : 11, 12 bad config : 12, 13 handle leak : 13, 14 large response : 14, 15 data skew : 15, 16 connection pool : 16, 17 db lock : 17, 18 n plus one : 18, 19 query plan : 19, 20 statement timeout : 20, 21 downstream latency : 21, 22 retry storm : 22, 23 circuit breaker : 23, 24 cache stampede : 24, 25 cache thrash : 25, 26 rate limit : 26, 27 deadline budget : 27, 28 connection reset : 28, 29 consumer lag : 29, 30 partition skew : 30, 31 poison record : 31, 32 duplicate delivery : 32, 33 out of order : 33, 34 contract drift : 34, 35 noisy neighbor : 35, 36 clock skew : 36, 37 disk full : 37, 38 inode pressure : 38, 39 cpu quota : 39, 40 oom termination : 40, 41 pending pods : 41, 42 probe loop : 42, 43 rollout capacity : 43, 44 zone loss : 44, 45 dns stale : 45, 46 certificate expiry : 46, 47 stale keepalive : 47, 48 gateway size : 48, 49 replica lag : 49, 50 lost update : 50, 51 double booking : 51, 52 partial commit : 52, 53 pagination gaps : 53, 54 rounding : 54, 55 schema migration : 55, 56 checkpoint : 56, 57 rebalance : 57, 58 retention gap : 58, 59 batch failure : 59, 60 compensation : 60, 61 dst gap : 61, 62 job overlap : 62, 63 late data : 63, 64 duplicate trigger : 64, 65 trace bias : 65, 66 series limit : 66, 67 false success : 67, 68 log pressure : 68, 69 backup age : 69, 70 restore deadline : 70, 71 failover overload : 71, 72 budget burn : 72",
+        "options": [
+          {
+            "text": "01 cpu hot loop",
+            "value": "01",
+            "selected": true
+          },
+          {
+            "text": "02 no response",
+            "value": "02",
+            "selected": false
+          },
+          {
+            "text": "03 restart loop",
+            "value": "03",
+            "selected": false
+          },
+          {
+            "text": "04 thread starvation",
+            "value": "04",
+            "selected": false
+          },
+          {
+            "text": "05 slow sql",
+            "value": "05",
+            "selected": false
+          },
+          {
+            "text": "06 heap retention",
+            "value": "06",
+            "selected": false
+          },
+          {
+            "text": "07 allocation churn",
+            "value": "07",
+            "selected": false
+          },
+          {
+            "text": "08 monitor contention",
+            "value": "08",
+            "selected": false
+          },
+          {
+            "text": "09 lock order",
+            "value": "09",
+            "selected": false
+          },
+          {
+            "text": "10 hot tenant",
+            "value": "10",
+            "selected": false
+          },
+          {
+            "text": "11 readiness",
+            "value": "11",
+            "selected": false
+          },
+          {
+            "text": "12 bad config",
+            "value": "12",
+            "selected": false
+          },
+          {
+            "text": "13 handle leak",
+            "value": "13",
+            "selected": false
+          },
+          {
+            "text": "14 large response",
+            "value": "14",
+            "selected": false
+          },
+          {
+            "text": "15 data skew",
+            "value": "15",
+            "selected": false
+          },
+          {
+            "text": "16 connection pool",
+            "value": "16",
+            "selected": false
+          },
+          {
+            "text": "17 db lock",
+            "value": "17",
+            "selected": false
+          },
+          {
+            "text": "18 n plus one",
+            "value": "18",
+            "selected": false
+          },
+          {
+            "text": "19 query plan",
+            "value": "19",
+            "selected": false
+          },
+          {
+            "text": "20 statement timeout",
+            "value": "20",
+            "selected": false
+          },
+          {
+            "text": "21 downstream latency",
+            "value": "21",
+            "selected": false
+          },
+          {
+            "text": "22 retry storm",
+            "value": "22",
+            "selected": false
+          },
+          {
+            "text": "23 circuit breaker",
+            "value": "23",
+            "selected": false
+          },
+          {
+            "text": "24 cache stampede",
+            "value": "24",
+            "selected": false
+          },
+          {
+            "text": "25 cache thrash",
+            "value": "25",
+            "selected": false
+          },
+          {
+            "text": "26 rate limit",
+            "value": "26",
+            "selected": false
+          },
+          {
+            "text": "27 deadline budget",
+            "value": "27",
+            "selected": false
+          },
+          {
+            "text": "28 connection reset",
+            "value": "28",
+            "selected": false
+          },
+          {
+            "text": "29 consumer lag",
+            "value": "29",
+            "selected": false
+          },
+          {
+            "text": "30 partition skew",
+            "value": "30",
+            "selected": false
+          },
+          {
+            "text": "31 poison record",
+            "value": "31",
+            "selected": false
+          },
+          {
+            "text": "32 duplicate delivery",
+            "value": "32",
+            "selected": false
+          },
+          {
+            "text": "33 out of order",
+            "value": "33",
+            "selected": false
+          },
+          {
+            "text": "34 contract drift",
+            "value": "34",
+            "selected": false
+          },
+          {
+            "text": "35 noisy neighbor",
+            "value": "35",
+            "selected": false
+          },
+          {
+            "text": "36 clock skew",
+            "value": "36",
+            "selected": false
+          },
+          {
+            "text": "37 disk full",
+            "value": "37",
+            "selected": false
+          },
+          {
+            "text": "38 inode pressure",
+            "value": "38",
+            "selected": false
+          },
+          {
+            "text": "39 cpu quota",
+            "value": "39",
+            "selected": false
+          },
+          {
+            "text": "40 oom termination",
+            "value": "40",
+            "selected": false
+          },
+          {
+            "text": "41 pending pods",
+            "value": "41",
+            "selected": false
+          },
+          {
+            "text": "42 probe loop",
+            "value": "42",
+            "selected": false
+          },
+          {
+            "text": "43 rollout capacity",
+            "value": "43",
+            "selected": false
+          },
+          {
+            "text": "44 zone loss",
+            "value": "44",
+            "selected": false
+          },
+          {
+            "text": "45 dns stale",
+            "value": "45",
+            "selected": false
+          },
+          {
+            "text": "46 certificate expiry",
+            "value": "46",
+            "selected": false
+          },
+          {
+            "text": "47 stale keepalive",
+            "value": "47",
+            "selected": false
+          },
+          {
+            "text": "48 gateway size",
+            "value": "48",
+            "selected": false
+          },
+          {
+            "text": "49 replica lag",
+            "value": "49",
+            "selected": false
+          },
+          {
+            "text": "50 lost update",
+            "value": "50",
+            "selected": false
+          },
+          {
+            "text": "51 double booking",
+            "value": "51",
+            "selected": false
+          },
+          {
+            "text": "52 partial commit",
+            "value": "52",
+            "selected": false
+          },
+          {
+            "text": "53 pagination gaps",
+            "value": "53",
+            "selected": false
+          },
+          {
+            "text": "54 rounding",
+            "value": "54",
+            "selected": false
+          },
+          {
+            "text": "55 schema migration",
+            "value": "55",
+            "selected": false
+          },
+          {
+            "text": "56 checkpoint",
+            "value": "56",
+            "selected": false
+          },
+          {
+            "text": "57 rebalance",
+            "value": "57",
+            "selected": false
+          },
+          {
+            "text": "58 retention gap",
+            "value": "58",
+            "selected": false
+          },
+          {
+            "text": "59 batch failure",
+            "value": "59",
+            "selected": false
+          },
+          {
+            "text": "60 compensation",
+            "value": "60",
+            "selected": false
+          },
+          {
+            "text": "61 dst gap",
+            "value": "61",
+            "selected": false
+          },
+          {
+            "text": "62 job overlap",
+            "value": "62",
+            "selected": false
+          },
+          {
+            "text": "63 late data",
+            "value": "63",
+            "selected": false
+          },
+          {
+            "text": "64 duplicate trigger",
+            "value": "64",
+            "selected": false
+          },
+          {
+            "text": "65 trace bias",
+            "value": "65",
+            "selected": false
+          },
+          {
+            "text": "66 series limit",
+            "value": "66",
+            "selected": false
+          },
+          {
+            "text": "67 false success",
+            "value": "67",
+            "selected": false
+          },
+          {
+            "text": "68 log pressure",
+            "value": "68",
+            "selected": false
+          },
+          {
+            "text": "69 backup age",
+            "value": "69",
+            "selected": false
+          },
+          {
+            "text": "70 restore deadline",
+            "value": "70",
+            "selected": false
+          },
+          {
+            "text": "71 failover overload",
+            "value": "71",
+            "selected": false
+          },
+          {
+            "text": "72 budget burn",
+            "value": "72",
+            "selected": false
+          }
+        ],
+        "multi": false,
+        "includeAll": false,
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Problem detected",
+      "type": "stat",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_problem_observed{job=\"production-incidents\",scenario=\"$scenario\"}",
+          "legendFormat": "Incident signature",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "noValue": "Awaiting samples",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Waiting",
+                  "color": "gray",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Observed",
+                  "color": "orange",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "title": "Recovery check",
+      "type": "stat",
+      "description": "Requires a clean baseline, an observed incident, and five clean final recovery probes.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_recovered{job=\"production-incidents\",scenario=\"$scenario\"}",
+          "legendFormat": "Last five probes",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "noValue": "Awaiting samples",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Pending",
+                  "color": "orange",
+                  "index": 0
+                },
+                "1": {
+                  "text": "Recovered",
+                  "color": "green",
+                  "index": 1
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "title": "Run started",
+      "type": "stat",
+      "description": "Select the timestamp to zoom to the recorded run. Use the time picker to return to live monitoring.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_capture_start_seconds{job=\"production-incidents\",scenario=\"$scenario\"} * 1000",
+          "legendFormat": "Local time",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "dateTimeAsLocal",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "noValue": "Awaiting samples",
+          "links": [
+            {
+              "title": "Zoom to this rehearsal",
+              "url": "/d/production-incidents/production-incidents-c2b7-72-rehearsals?var-scenario=${scenario:raw}&time=${__value.raw}&time.window=150000",
+              "targetBlank": false
+            }
+          ]
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "Scenarios recovered",
+      "type": "stat",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(lab_recovered{job=\"production-incidents\"})",
+          "legendFormat": "Latest captures · 72 total",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "noValue": "Awaiting samples"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "title": "Baseline · representative probe",
+      "type": "stat",
+      "description": "Last affected incident probe or latest baseline and recovery probes. Binary fault flags use 1 for a problem and 0 for clear.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_signal{job=\"production-incidents\",scenario=\"$scenario\",phase=\"baseline\"}",
+          "legendFormat": "{{signal}}",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "noValue": "Awaiting samples"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "title": "Baseline · phase totals",
+      "type": "stat",
+      "description": "Affected includes detected business failures. Early recovery probes can still be affected while the system stabilizes.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_affected_probes{job=\"production-incidents\",scenario=\"$scenario\",phase=\"baseline\"}",
+          "legendFormat": "Affected",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "lab_probes{job=\"production-incidents\",scenario=\"$scenario\",phase=\"baseline\"}",
+          "legendFormat": "Probes",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "lab_p95_ms{job=\"production-incidents\",scenario=\"$scenario\",phase=\"baseline\"}",
+          "legendFormat": "p95 ms",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "noValue": "Awaiting samples"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "title": "Incident · representative probe",
+      "type": "stat",
+      "description": "Last affected incident probe or latest baseline and recovery probes. Binary fault flags use 1 for a problem and 0 for clear.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_signal{job=\"production-incidents\",scenario=\"$scenario\",phase=\"incident\"}",
+          "legendFormat": "{{signal}}",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "noValue": "Awaiting samples"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 8,
+      "title": "Incident · phase totals",
+      "type": "stat",
+      "description": "Affected includes detected business failures. Early recovery probes can still be affected while the system stabilizes.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 8,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_affected_probes{job=\"production-incidents\",scenario=\"$scenario\",phase=\"incident\"}",
+          "legendFormat": "Affected",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "lab_probes{job=\"production-incidents\",scenario=\"$scenario\",phase=\"incident\"}",
+          "legendFormat": "Probes",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "lab_p95_ms{job=\"production-incidents\",scenario=\"$scenario\",phase=\"incident\"}",
+          "legendFormat": "p95 ms",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "noValue": "Awaiting samples"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 9,
+      "title": "Recovery · representative probe",
+      "type": "stat",
+      "description": "Last affected incident probe or latest baseline and recovery probes. Binary fault flags use 1 for a problem and 0 for clear.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_signal{job=\"production-incidents\",scenario=\"$scenario\",phase=\"recovery\"}",
+          "legendFormat": "{{signal}}",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "noValue": "Awaiting samples"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "title": "Recovery · phase totals",
+      "type": "stat",
+      "description": "Affected includes detected business failures. Early recovery probes can still be affected while the system stabilizes.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 8,
+        "w": 8,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_affected_probes{job=\"production-incidents\",scenario=\"$scenario\",phase=\"recovery\"}",
+          "legendFormat": "Affected",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "lab_probes{job=\"production-incidents\",scenario=\"$scenario\",phase=\"recovery\"}",
+          "legendFormat": "Probes",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        },
+        {
+          "refId": "C",
+          "expr": "lab_p95_ms{job=\"production-incidents\",scenario=\"$scenario\",phase=\"recovery\"}",
+          "legendFormat": "p95 ms",
+          "instant": true,
+          "range": false,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "textMode": "value_and_name",
+        "justifyMode": "center",
+        "orientation": "horizontal"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "noValue": "Awaiting samples"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "title": "Faults in the latest ten probes · $scenario",
+      "type": "timeseries",
+      "description": "Only fresh measurements are shown. Use the run start time to select older intervals.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 15,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_recent_fault_percent{job=\"production-incidents\",scenario=\"$scenario\"} and (time() - lab_last_probe_seconds{job=\"production-incidents\",scenario=\"$scenario\"} < 4)",
+          "legendFormat": "Affected probes",
+          "instant": false,
+          "range": true,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "noValue": "Awaiting samples",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "lineInterpolation": "stepAfter",
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 12,
+      "title": "Run phases · 1 baseline · 2 incident · 3 recovery",
+      "type": "timeseries",
+      "description": "",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 15,
+        "y": 12,
+        "w": 9,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_phase{job=\"production-incidents\",scenario=\"$scenario\"} and (time() - lab_last_probe_seconds{job=\"production-incidents\",scenario=\"$scenario\"} < 4)",
+          "legendFormat": "Phase",
+          "instant": false,
+          "range": true,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "noValue": "Awaiting samples",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "lineInterpolation": "stepAfter",
+            "spanNulls": false
+          },
+          "min": 0
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 13,
+      "title": "Business faults and HTTP errors · $scenario",
+      "type": "timeseries",
+      "description": "Phase counts remain available until this scenario is rerun. Some business failures return HTTP 200.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "kafka-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 24,
+        "h": 7
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lab_affected_probes{job=\"production-incidents\",scenario=\"$scenario\"}",
+          "legendFormat": "Affected · {{phase}}",
+          "instant": false,
+          "range": true,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        },
+        {
+          "refId": "B",
+          "expr": "lab_non_2xx{job=\"production-incidents\",scenario=\"$scenario\"}",
+          "legendFormat": "Non-2xx · {{phase}}",
+          "instant": false,
+          "range": true,
+          "interval": "1s",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "kafka-prom"
+          }
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "noValue": "Awaiting samples",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 15,
+            "lineInterpolation": "stepAfter",
+            "spanNulls": false
+          },
+          "min": 0
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "tags": [
+    "incidents",
+    "training"
+  ]
+}
