@@ -1,6 +1,6 @@
 # 33 · A stale update overwrites newer state
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-33-out-of-order/production-scenarios/33-out-of-order/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-33-out-of-order/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-33-out-of-order/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-33-out-of-order/production-scenarios/33-out-of-order/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-33-out-of-order/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-33-out-of-order/production-scenarios/MONITORING.md)
 
 **Customer report** — A shipped order appears to return to confirmed state.
 
