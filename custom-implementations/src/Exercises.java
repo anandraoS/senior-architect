@@ -140,14 +140,15 @@ public final class Exercises {
                 check(false, trie.startsWith("cat"));
                 System.out.println("Shared prefix car becomes a complete word");
             }
-            default -> throw new IllegalArgumentException("Choose 1 through 9");
+            default -> AdvancedChecks.run(id);
         }
     }
 
     public static void main(String[] args) throws Exception {
         if (args[0].equals("test")) {
-            for (int i = 1; i <= 9; i++) exercise(i);
+            for (int i = 1; i <= 15; i++) exercise(i);
             RegressionChecks.run();
+            System.out.println("All 15 exercises passed");
         } else exercise(Integer.parseInt(args[0]));
     }
 }

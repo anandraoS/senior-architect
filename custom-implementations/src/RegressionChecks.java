@@ -72,6 +72,6 @@ final class RegressionChecks {
             } else same(lru.get(slot), cache.get(id), i);
             same(lru.size(), cache.size(), i);
         }
-        System.out.println("10,000 seeded comparison steps passed across all nine implementations");
+        System.out.println("10,000 seeded comparison steps passed across exercises 1–9");
     }
 }

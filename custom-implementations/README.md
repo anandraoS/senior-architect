@@ -1,8 +1,8 @@
-# Build Java collections from scratch
+# Build Java collections, concurrency tools and pools from scratch
 
 Start with the [hash map](src/CustomHashMap.java) and [linked list](src/CustomLinkedList.java). The [cache](src/CustomCache.java) combines them. Follow a cache hit in IntelliJ to see how a key lookup moves an existing node to the front without searching the list.
 
-Use JDK 21 and Bash from the repository root. The examples need no database, broker, external dependencies or Docker services.
+Use JDK 21 and Bash from the repository root. Only exercise 13 and the full suite need Docker Desktop and the existing Week 02 PostgreSQL setup. Maven fetches the PostgreSQL JDBC driver on a cache miss.
 
 ```bash
 bash custom-implementations/run.sh 1
@@ -11,7 +11,7 @@ bash custom-implementations/run.sh 3
 bash custom-implementations/run.sh test
 ```
 
-A number selects a single exercise. The test command runs all nine with explicit assertions. Compiled classes stay under the ignored .run directory. In IntelliJ mark custom-implementations/src as Sources Root and run [Exercises](src/Exercises.java) with a number as its program argument.
+A number selects a single exercise. The test command runs all 15 with explicit assertions. Compiled classes stay under the ignored .run directory. In IntelliJ mark custom-implementations/src as Sources Root and run [Exercises](src/Exercises.java) with a number as its program argument.
 
 ## Pick an exercise
 
@@ -25,7 +25,22 @@ A number selects a single exercise. The test command runs all nine with explicit
 8. [Min heap](src/CustomMinHeap.java) — Step through parent and child swaps. Minimum lookup costs O(1), insertion and removal O(log n).
 9. [Trie](src/CustomTrie.java) — Distinguish a shared prefix from a complete word. Each UTF-16 code unit takes one child lookup.
 
-The storage uses arrays and custom nodes. The collections reject nulls and require external synchronization when shared. The cache synchronizes its public operations. Keep map key equality and hash codes stable after insertion.
+10. [Concurrent hash map](src/CustomConcurrentHashMap.java) — Each stripe locks a separate custom map. Race eight workers to insert one key, then increment it with conditional replacement. A hot key still serializes updates.
+11. [Tree map](src/CustomTreeMap.java) — Insert ordered keys, delete nodes with two children and look up the greatest key at or below a target. AVL rotations keep search and updates O(log n).
+12. [Thread pool](src/CustomThreadPool.java) — Fill a fixed worker pool and its bounded backlog. New work is rejected when full. Exceptions surface through futures. Shutdown drains accepted tasks. Closing waits for them, so tasks must terminate.
+13. [PostgreSQL connection pool](src/CustomConnectionPool.java) — Borrow the only slot, time out a second borrower and return the first lease. Verify rollback, session cleanup, reuse and replacement of a closed connection.
+14. [Rate limiter](src/CustomRateLimiter.java) — A process-local token bucket permits an initial burst and refills using monotonic time. Step across a refill boundary without sleeping.
+15. [Blocking queue](src/CustomBlockingQueue.java) — Track a circular buffer through 10,000 transfers. Closing wakes blocked callers. A closed queue drains existing entries before take returns null.
+
+The base collections reject nulls. Use external synchronization for shared access to exercises 1, 2, 4–9 and 11. Keep map key equality and hash codes stable after insertion.
+
+## Testing and debugging
+
+[RegressionChecks](src/RegressionChecks.java) compares exercises 1–9 with JDK collections. [AdvancedChecks](src/AdvancedChecks.java) covers 10–15, including an AVL invariant check after every randomized operation. For example, run the database pool alone with `bash custom-implementations/run.sh 13`.
+
+The launcher starts the existing Week 02 database only when stopped and stops it on exit if it started it. No application tables are created. The test uses the existing application role and an ignored local password file. For IntelliJ, use custom-implementations as the working directory, add PostgreSQL JDBC 42.7.10 to the classpath and start the database with `bash week-02/scripts/db-up.sh` from the repository root.
+
+The pool is a learning implementation for PostgreSQL. Borrow with try-with-resources and close statements before returning the lease. Never retain the raw connection beyond its lease. The timeout bounds time waiting for a slot. Driver timeouts govern network calls. Reset uses PostgreSQL DISCARD ALL with server-side prepared statement caching disabled. This example does not track arbitrary JDBC client settings or reclaim leaked leases.
 
 ## Try the cache
 
