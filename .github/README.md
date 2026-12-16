@@ -1,6 +1,6 @@
 # 09 · Two transfers wait on opposite locks
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-09-lock-order/production-scenarios/09-lock-order/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-09-lock-order/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-09-lock-order/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-09-lock-order/production-scenarios/09-lock-order/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-09-lock-order/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-09-lock-order/production-scenarios/MONITORING.md)
 
 **Customer report** — Transfers between the same two accounts intermittently fail.
 
