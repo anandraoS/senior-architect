@@ -1,3 +1,9 @@
+> **Shared local PostgreSQL 16** — Use `bash scripts/db-up.sh`. Week 02 hosts `phonerush` at `127.0.0.1:20202`.
+> Each week uses its own schemas and login. Start Week 02 first when using sparse clones on a new machine.
+> Older standalone database ports and volume instructions below are superseded. Stop the shared server only after all apps stop.
+> Weeks 02 and 03 reset only their own PostgreSQL schemas. Week 03 MongoDB data is retained.
+> JDBC tests in Weeks 06 and 08 can erase their own lab data.
+
 # Week 02 - PhoneRush: a flash-sale reservation laboratory on a real PostgreSQL
 
 Verified locally on Apple Silicon with Java 21 and PostgreSQL 16. All 118 Maven tests and all 10 lab scenarios passed.

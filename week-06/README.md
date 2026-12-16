@@ -1,3 +1,9 @@
+> **Shared local PostgreSQL 16** — Use `bash scripts/db-up.sh`. Week 02 hosts `phonerush` at `127.0.0.1:20202`.
+> Each week uses its own schemas and login. Start Week 02 first when using sparse clones on a new machine.
+> Older standalone database ports and volume instructions below are superseded. Stop the shared server only after all apps stop.
+> Weeks 02 and 03 reset only their own PostgreSQL schemas. Week 03 MongoDB data is retained.
+> JDBC tests in Weeks 06 and 08 can erase their own lab data.
+
 # Week 06 - PocketBank Architecture Lab: one transfer, four architectures (layered, clean, hexagonal, onion)
 
 Verified locally on Apple Silicon with Java 21 and PostgreSQL 16. All 689 tests passed with `bash scripts/test.sh all --with-db`, with no skips. All 12 lab scenarios passed, including the offline test scenario, which skipped 98 database-backed tests as expected. Some sections retain the original predictions and estimates.

@@ -4,7 +4,7 @@
 # Usage (from week-06):  bash scripts/health.sh [layered|clean|hexagonal|onion|all]      (default: all)
 # Output, one line per variant (the persistence and lab values are the ones recorded at start in .run/):
 #   variant=<v> port=<p> app=UP|DOWN persistence=<jdbc|memory|none> lab=<true|false|none>
-# and, for 'all', a line  database=listening|closed port=20605  (a TCP check only: it does not log in).
+# and, for 'all', a line  database=listening|closed port=20202  (a TCP check only: it does not log in).
 # Exit status: 0 every variant that is started (pid file or live process) answers {"status":"UP"} and at least one is started;
 #              1 a started variant does not answer UP (log: .run/<variant>.log);
 #              2 nothing selected is running.

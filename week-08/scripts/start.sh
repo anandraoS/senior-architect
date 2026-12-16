@@ -7,7 +7,7 @@
 #
 #   --app NAME            required: eventsourced (port 20801, jar apps/eventsourced/target/coinledger-eventsourced.jar) or
 #                         crud (port 20802, jar apps/crud/target/coinledger-crud.jar)
-#   --storage S           eventsourced ONLY: memory (default of the app) or jdbc (PostgreSQL 16 on 127.0.0.1:20805); passed as
+#   --storage S           eventsourced ONLY: memory (default of the app) or jdbc (PostgreSQL 16 on 127.0.0.1:20202); passed as
 #                         --coinledger.storage=S. jdbc needs the database (bash scripts/db-up.sh) and .run/db-password. For crud only
 #                         memory is accepted (it has no database); jdbc is refused
 #   --projection M        eventsourced ONLY: auto (a worker thread projects) or manual (nothing projects until a lab 'step');
@@ -19,7 +19,7 @@
 # There is no --port: the ports are fixed. Options that are not given are NOT passed: the application's own defaults apply.
 #
 # What it does, in order: validates every option VALUE (before anything is built, stopped or started; a bad value exits 1 at once);
-# for jdbc requires .run/db-password (created by scripts/db-up.sh) and a database answering on 127.0.0.1:20805; REFUSES (exit 1) when
+# for jdbc requires .run/db-password (created by scripts/db-up.sh) and a database answering on 127.0.0.1:20202; REFUSES (exit 1) when
 # a live pid file of this app exists (stop it first: bash scripts/stop.sh NAME) or when the port is already used by a process that is
 # not ours; builds the app's jar when it is missing or stale (ensure_built); starts  java -jar apps/<name>/target/<jar>  with the
 # settings as spring arguments; records .run/NAME.pid, NAME.log, NAME.lab and NAME.storage (memory or jdbc); waits at most 60 seconds

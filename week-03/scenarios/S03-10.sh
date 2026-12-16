@@ -5,7 +5,7 @@
 #                    same accounts queue behind it, and while they queue they hold database connections. With a small pool the
 #                    queue turns into "no connection available" answers. The bank must degrade by saying "busy, try again" (503) or
 #                    "too slow" (504), never by losing or duplicating money. This scenario shows the lock wait, then the pool squeeze.
-# Prerequisites    : Java 21, Docker, Maven, ports 20301/20302 free. The scenario RESTARTS the application itself (first --lab, then
+# Prerequisites    : Java 21, Docker, Maven, ports 20301/20202 free. The scenario RESTARTS the application itself (first --lab, then
 #                    --lab --pool 3) and restarts it in the default mode at the end (also on failure or Ctrl-C).
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-10   or   bash scenarios/S03-10.sh)
 # Commands         : part A: restart_app --lab ; fixture_reset ; POST /lab/transfers A to B with "gapMs":2000 (background; it takes the ACC-A row

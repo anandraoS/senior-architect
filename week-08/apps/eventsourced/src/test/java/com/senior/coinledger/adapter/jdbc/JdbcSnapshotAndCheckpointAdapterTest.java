@@ -19,7 +19,7 @@ import com.zaxxer.hikari.HikariDataSource;
 
 /**
  * Adapter test of {@link JdbcSnapshotStore}, {@link JdbcCheckpointStore} and of the schema script against a REAL
- * PostgreSQL. SKIPPED unless {@code CL_DB_PASSWORD} is set and 127.0.0.1:20805 answers (see {@link DbGate}). It empties
+ * PostgreSQL. SKIPPED unless {@code CL_DB_PASSWORD} is set and 127.0.0.1:20202 answers (see {@link DbGate}). It empties
  * the tables of the schema {@code coinledger}.
  */
 class JdbcSnapshotAndCheckpointAdapterTest {

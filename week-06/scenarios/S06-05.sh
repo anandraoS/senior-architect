@@ -8,14 +8,14 @@
 #                    architectures put the transaction boundary in different places (declarative @Transactional, TransactionBoundary port,
 #                    decorator, UnitOfWork), the database result must be identical.
 # Prerequisites    : Java 21, curl, the four jars built (bash scripts/build.sh all) and PostgreSQL running (bash scripts/db-up.sh: Compose project
-#                    pocketbank-w06 on 127.0.0.1:20605, password generated into .run/db-password and passed to the JVM only through the
+#                    pocketbank-w06 on 127.0.0.1:20202, password generated into .run/db-password and passed to the JVM only through the
 #                    environment variable PB_DB_PASSWORD by start.sh). Ports 20601..20604 free. Without the database the scenario exits with status 2.
 #                    The scenario starts ONE variant at a time with --persistence jdbc --lab, restarts it once, and stops it again.
 # Working directory: week-06   (run: bash scripts/run-scenario.sh S06-05   or   bash scenarios/S06-05.sh)
 # Commands         : per variant: start_variant V jdbc ; lab_reset ; POST /api/v1/transfers ; lab_failure AFTER_DEBIT ; POST ; lab_failure
 #                    AFTER_CREDIT ; POST ; lab_failure NONE ; GET /api/v1/audit/summary ; GET /lab/info ; stop_variant V ; start_variant V jdbc ;
 #                    GET /api/v1/accounts/{id} ; GET /api/v1/transfers/TRF-000001 ; GET /api/v1/audit/summary
-# Configuration key to change : pocketbank.persistence=jdbc, the JDBC URL parameter currentSchema (pb_<variant>), the role pocketbank_app.
+# Configuration key to change : pocketbank.persistence=jdbc, the JDBC URL parameter currentSchema (pb_<variant>), the role pocketbank_w06.
 # Assertions       : 72 fixed assertions = 4 variants x 18. Per variant (18): transfer answers 201 (1), ACC-A 90000 (1), ACC-B 110000 (1); failure
 #                    AFTER_DEBIT: 500 (1), error transfer_failed (1), ACC-A 90000 (1), ACC-B 110000 (1); failure AFTER_CREDIT: 500 (1), error
 #                    transfer_failed (1), ACC-A 90000 (1), ACC-B 110000 (1); audit balanced true (1) and transfers 1 (1); /lab/info persistence

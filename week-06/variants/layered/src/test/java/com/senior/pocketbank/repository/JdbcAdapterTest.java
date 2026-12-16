@@ -34,7 +34,7 @@ import com.senior.pocketbank.service.FailurePoint;
 /**
  * Tests of the three concrete repositories and the schema against the REAL PostgreSQL database (role: JDBC adapter
  * test of the data layer). Skipped unless the environment variable {@code PB_DB_PASSWORD} is set; it needs the database
- * of {@code scripts/db-up.sh} on 127.0.0.1:20605 and the schema {@code pb_layered}.
+ * of {@code scripts/db-up.sh} on 127.0.0.1:20202 and the schema {@code pb_layered}.
  *
  * <p>Why a database is needed in this variant: the repositories are concrete classes over a {@code JdbcClient}, there
  * is no interface and no in-memory implementation, so the only honest test is the real one. The Spring context is the

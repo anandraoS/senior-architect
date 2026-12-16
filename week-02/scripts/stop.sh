@@ -77,13 +77,5 @@ if [ -z "$ONLY" ] || [ "$ONLY" = "app" ]; then stop_one app; fi
 if [ -z "$ONLY" ] || [ "$ONLY" = "baseline" ]; then stop_one baseline; fi
 
 if [ "$WITH_DB" = "true" ]; then
-  if ! command -v docker >/dev/null 2>&1 || ! docker compose version >/dev/null 2>&1; then
-    log "docker compose is not available: the database container was not touched"
-  elif [ -z "$(db_container_running)" ]; then
-    log "database container $DB_CONTAINER does not exist: nothing to stop"
-  else
-    load_db_passwords_for_teardown
-    log "stopping the database container (docker compose -p $COMPOSE_PROJECT stop; the volume and its data are kept)"
-    dc stop || log "docker compose stop failed (see above)"
-  fi
+  log "Leaving shared PostgreSQL running for the other weeks."
 fi

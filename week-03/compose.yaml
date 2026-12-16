@@ -22,6 +22,8 @@ name: pocketbank-w03
 
 services:
   db:
+    # Retained only for access to pre-consolidation volumes.
+    profiles: ["legacy-postgres"]
     build:
       context: ./db/init
     container_name: pocketbank-w03-db

@@ -8,7 +8,7 @@
 #                    them (SQLSTATE 40001) so the application can retry. Which level a money flow needs is a design decision.
 # Prerequisites    : The application is already running IN LAB MODE with the jdbc adapter: bash scripts/start.sh --lab
 #                    (the probe uses two threads and two pooled connections, so the pool must hold at least 3). Java 21, Docker, Maven,
-#                    ports 20301/20302 free. If the application is not reachable, lab mode is off or the adapter is not jdbc, the
+#                    ports 20301/20202 free. If the application is not reachable, lab mode is off or the adapter is not jdbc, the
 #                    scenario prints how to start it and exits with status 2.
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-08   or   bash scenarios/S03-08.sh)
 # Commands         : fixture_reset ; four probes:

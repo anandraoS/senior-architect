@@ -11,7 +11,7 @@ import com.zaxxer.hikari.HikariDataSource;
 
 /**
  * Test support: the gate for every database test. A database test runs only when the environment variable
- * {@code CL_DB_PASSWORD} is set AND {@code 127.0.0.1:20805} accepts a TCP connection (the PostgreSQL of
+ * {@code CL_DB_PASSWORD} is set AND {@code 127.0.0.1:20202} accepts a TCP connection (the PostgreSQL of
  * {@code scripts/db-up.sh}); otherwise {@link #require()} aborts the test through a JUnit assumption, which counts as
  * SKIPPED, never as failed.
  *
@@ -24,9 +24,9 @@ public final class DbGate {
     /** Loopback host of the lab database. */
     public static final String HOST = "127.0.0.1";
     /** Published port of the lab database. */
-    public static final int PORT = 20805;
+    public static final int PORT = 20202;
     /** JDBC URL without credentials; the schema is selected with {@code currentSchema}. */
-    public static final String URL = "jdbc:postgresql://127.0.0.1:20805/coinledger?currentSchema=coinledger";
+    public static final String URL = "jdbc:postgresql://127.0.0.1:20202/phonerush?currentSchema=coinledger";
     /** The application role (never a superuser). */
     public static final String USER = "coinledger_app";
 
@@ -54,7 +54,7 @@ public final class DbGate {
     /** Skips (JUnit assumption) the calling test or test class unless {@link #available()} is true. */
     public static void require() {
         Assumptions.assumeTrue(available(),
-                "database not available: set CL_DB_PASSWORD and start 127.0.0.1:20805 (bash scripts/db-up.sh)");
+                "database not available: set CL_DB_PASSWORD and start 127.0.0.1:20202 (bash scripts/db-up.sh)");
     }
 
     /**

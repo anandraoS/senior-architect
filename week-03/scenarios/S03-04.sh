@@ -5,7 +5,7 @@
 #                    exactly two, refuse the other 28 cleanly (422 insufficient_funds, nothing written) and never let the balance go
 #                    below zero, even for a moment. Letting a third payment through is an overdraft the bank never agreed to.
 # Prerequisites    : The application is already running in its default mode: bash scripts/start.sh   (lab mode is fine too).
-#                    Java 21 (TransferClient), Docker, Maven, ports 20301/20302 free.
+#                    Java 21 (TransferClient), Docker, Maven, ports 20301/20202 free.
 #                    If the application is not reachable the scenario prints how to start it and exits with status 2.
 #                    The SQL-invariant assertions (db_invariants) read the PostgreSQL tables, so they need the persistence adapter jdbc or jpa (not mongo).
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-04   or   bash scenarios/S03-04.sh)

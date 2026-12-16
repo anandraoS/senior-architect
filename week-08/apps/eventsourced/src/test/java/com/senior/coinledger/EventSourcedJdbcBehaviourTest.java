@@ -25,7 +25,7 @@ import tools.jackson.databind.JsonNode;
 
 /**
  * Role: database-gated Spring context test of the event-sourced app on PostgreSQL ({@code coinledger.storage=jdbc}).
- * It is SKIPPED unless the environment variable {@code CL_DB_PASSWORD} is set and 127.0.0.1:20805 accepts a connection
+ * It is SKIPPED unless the environment variable {@code CL_DB_PASSWORD} is set and 127.0.0.1:20202 accepts a connection
  * (the shared {@code DbGate}); the password is never written here: the application reads it from the environment through
  * {@code coinledger.db.password=${CL_DB_PASSWORD:}}.
  *

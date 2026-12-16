@@ -9,7 +9,7 @@
 # Compose, PB_DB_ADMIN_PASSWORD to Compose), never through an argument list, a URL or a log.
 #
 # Four independent applications (layered 20601, clean 20602, hexagonal 20603, onion 20604, all 127.0.0.1) and one PostgreSQL 16
-# container on 127.0.0.1:20605. Files under .run/ (folder mode 700, files mode 600):
+# container on 127.0.0.1:20202. Files under .run/ (folder mode 700, files mode 600):
 #   db-password  db-admin-password  <variant>.pid  <variant>.log  <variant>.persistence  <variant>.lab  results/
 
 if [ -n "${POCKETBANK_LIB_LOADED:-}" ]; then
@@ -26,9 +26,9 @@ umask 077
 if [ -d "$RUN_DIR" ] && [ ! -L "$RUN_DIR" ]; then chmod 700 "$RUN_DIR" 2>/dev/null || true; fi
 
 VARIANTS="layered clean hexagonal onion"
-DB_PORT="20605"
+DB_PORT="20202"
 COMPOSE_PROJECT="pocketbank-w06"
-DB_CONTAINER="pocketbank-w06-db"
+DB_CONTAINER="phonerush-w02-db"
 DB_PASSWORD_FILE="$RUN_DIR/db-password"
 DB_ADMIN_PASSWORD_FILE="$RUN_DIR/db-admin-password"
 
@@ -706,7 +706,7 @@ require_variant() {
   return 0
 }
 
-# require_db: exit 2 (precondition missing) unless 127.0.0.1:20605 accepts a TCP connection and .run/db-password exists.
+# require_db: exit 2 (precondition missing) unless 127.0.0.1:20202 accepts a TCP connection and .run/db-password exists.
 require_db() {
   if ! port_in_use "$DB_PORT" || [ ! -s "$DB_PASSWORD_FILE" ]; then
     echo "precondition failed: the database is not available (127.0.0.1:$DB_PORT closed or .run/db-password missing). Start it with: bash scripts/db-up.sh" >&2

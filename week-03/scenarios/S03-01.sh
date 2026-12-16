@@ -5,7 +5,7 @@
 #                    ledger trail the auditor can read. A customer who taps "pay" twice (or whose phone retries after a dropped
 #                    connection) must not be charged twice. If this scenario fails, nothing else in the week can be trusted.
 # Prerequisites    : The application is already running in its default mode: bash scripts/start.sh   (lab mode is fine too).
-#                    Java 21, Docker with the compose plugin, Maven (the first start builds), ports 20301 and 20302 free.
+#                    Java 21, Docker with the compose plugin, Maven (the first start builds), ports 20301 and 20202 free.
 #                    If the application is not reachable the scenario prints how to start it and exits with status 2.
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-01   or   bash scenarios/S03-01.sh)
 # Commands         : POST /admin/fixture/reset (through fixture_reset)   -> ACC-A 1000000, ACC-B 1000000 (minor units, paise)

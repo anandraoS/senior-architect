@@ -5,7 +5,7 @@
 #                    two requests wait for each other forever; the database must break the tie by killing one (a deadlock victim).
 #                    Customers see this as random failures under load. The fix is not "more retries" but a global lock order:
 #                    always the smaller account id first.
-# Prerequisites    : Java 21, Docker, Maven, ports 20301/20302 free. The scenario RESTARTS the application in lab mode itself
+# Prerequisites    : Java 21, Docker, Maven, ports 20301/20202 free. The scenario RESTARTS the application in lab mode itself
 #                    (twice: --lab, then --lab --max-attempts 1) and restarts it in the default mode at the end (also on failure or Ctrl-C).
 #                    The database runs with deadlock_timeout=500ms (compose.yaml), so a deadlock is detected about half a second after it forms.
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-06   or   bash scenarios/S03-06.sh)

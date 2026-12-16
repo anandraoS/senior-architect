@@ -17,7 +17,7 @@
 #   7. docker compose -p pocketbank-w03 -f compose.yaml --profile mongo up -d
 #   8. waits at most 150 seconds until the replica set rs0 reports PRIMARY (the helper db/mongo/init-replset.sh, run inside the
 #      container, initiates the set once and exits 0 only for PRIMARY)
-# It fails clearly when port 20302 (20303 with --mongo) is already used by something that is not this project's container.
+# It fails clearly when port 20202 (20303 with --mongo) is already used by something that is not this project's container.
 #
 # SECURITY: the container environment (and therefore 'docker inspect pocketbank-w03-db' and '-mongo') shows the passwords and the
 # keyfile content to anyone who can run docker on this machine. Treat .run/ as sensitive. The init scripts only run on the FIRST
@@ -138,22 +138,11 @@ if [ "$WITH_MONGO" = "true" ] && [ "$(mongo_container_running)" != "true" ]; the
   fi
 fi
 
-log "starting the database: docker compose -p $COMPOSE_PROJECT up -d db"
-dc up -d db >/dev/null || die "docker compose up failed (see the message above; is Docker Desktop running?)"
-wait_healthy "$DB_CONTAINER" 90
-
-# Password-verifying login check: dc_exec_psql connects to the compose service name (-h db), which inside the container resolves to
-# the container's own non-loopback address. The image's default pg_hba trusts the unix socket AND 127.0.0.1, so a loopback login would
-# succeed with any password and could not detect a stale volume; any other address uses SCRAM, so a wrong password fails here.
-# (The password is set inside the container by the sh -c wrapper in lib.sh; nothing secret is on a command line.)
-if ! bounded 30 dc_exec_psql -q -At -c 'SELECT 1'; then
-  die "the database is healthy but the application role could not log in with .run/db-app-password (or the check timed out). Either the init script db/init/10-roles-and-schemas.sh failed on the first start (see: docker logs $DB_CONTAINER), or the volume is stale and was initialised with older passwords. Remedy: bash scripts/reset.sh --yes, then start again."
-fi
-log "database ready: 127.0.0.1:$DB_PORT database pocketbank (container $DB_CONTAINER, schemas pocketbank, pocketbank_test)"
+bash "$(dirname "$0")/../../00-foundation/shared/tools/shared-postgres.sh" week-03
 
 if [ "$WITH_MONGO" = "true" ]; then
   log "starting MongoDB 7 as a single-node replica set rs0 (docker compose --profile mongo up -d); first start can take a minute"
-  dc --profile mongo up -d >/dev/null || die "docker compose --profile mongo up failed (see the message above)"
+  dc --profile mongo up -d --no-deps mongo >/dev/null || die "docker compose --profile mongo up failed (see the message above)"
   # The helper db/mongo/init-replset.sh initiates the set when needed and exits 0 only for PRIMARY, so polling it IS the wait.
   i=0
   ok="false"

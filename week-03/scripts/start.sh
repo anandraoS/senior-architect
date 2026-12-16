@@ -94,7 +94,7 @@ done
 # ---- 3. validation
 printf '%s' "$HEAP" | grep -Eq '^[0-9]{1,5}[mMgG]$' || die "--heap must look like 512m or 2g"
 is_port "$PORT" || die "--port must be a number between 1024 and 65535"
-case "$PORT" in 20302|20303) die "port $PORT is a database port (PostgreSQL 20302, MongoDB 20303)" ;; esac
+case "$PORT" in 20202|20303) die "port $PORT is a database port (PostgreSQL 20202, MongoDB 20303)" ;; esac
 if [ -n "$POOL" ]; then
   # 50 and not 100: PostgreSQL max_connections=100 minus the reserved superuser slots, the tests and the psql helper sessions (Week 02 item 39)
   range_check "--pool" "$POOL" 1 50

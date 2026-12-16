@@ -5,7 +5,7 @@
 #                    atomic, idempotent, refuse overdrafts, roll back on failure and keep the books balanced, whichever adapter runs.
 #                    This scenario runs the SAME checks against both adapters and prints their counters next to each other, so the
 #                    discussion is about evidence (and about what each adapter cannot do), not taste. No performance claim is made.
-# Prerequisites    : Java 21, Docker, Maven, ports 20301/20302 free. The scenario RESTARTS the application twice in lab mode (--lab --persistence jdbc,
+# Prerequisites    : Java 21, Docker, Maven, ports 20301/20202 free. The scenario RESTARTS the application twice in lab mode (--lab --persistence jdbc,
 #                    then --lab --persistence jpa) and restarts it in the default mode (jdbc, no lab) at the end (also on failure or Ctrl-C).
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-11   or   bash scenarios/S03-11.sh)
 # Commands         : for P in jdbc jpa: restart_app --lab --persistence $P, then the contract subset:

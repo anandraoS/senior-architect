@@ -1,0 +1,17 @@
+# Local checkouts, runtime secrets and build output
+/local-weeks/
+.DS_Store
+.run/
+target/
+.env
+.env.*
+!.env.example
+*.log
+*.hprof
+*.jfr
+*.dump
+*.backup
+*.sql.gz
+*.p12
+*.jks
+*.key

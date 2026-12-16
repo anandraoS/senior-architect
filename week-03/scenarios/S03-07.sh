@@ -6,7 +6,7 @@
 #                    contention, a hot row) serialises everybody on that row and, with optimistic locking, turns conflicts into a
 #                    retry storm. This scenario shows the shape of the difference as COUNTERS; it never claims a performance number.
 # Prerequisites    : The application is already running IN LAB MODE with the jdbc or jpa adapter: bash scripts/start.sh --lab
-#                    (strategies are chosen per request through POST /lab/transfers). Java 21, Docker, Maven, ports 20301/20302 free.
+#                    (strategies are chosen per request through POST /lab/transfers). Java 21, Docker, Maven, ports 20301/20202 free.
 #                    If the application is not reachable, lab mode is off or the adapter is mongo, the scenario prints how to start it and exits with status 2.
 #                    The SQL-invariant assertions (db_invariants) read the PostgreSQL tables, so they need the persistence adapter jdbc or jpa (not mongo).
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-07   or   bash scenarios/S03-07.sh)

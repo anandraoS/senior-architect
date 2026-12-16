@@ -39,7 +39,7 @@ import com.zaxxer.hikari.HikariDataSource;
 /**
  * Adapter test of {@link JdbcEventStore} against a REAL PostgreSQL: the unique constraints, the advisory lock, the
  * translation of unique violations, positions and reset. SKIPPED unless {@code CL_DB_PASSWORD} is set and
- * 127.0.0.1:20805 answers (see {@link DbGate}). It empties the tables of the schema {@code coinledger}.
+ * 127.0.0.1:20202 answers (see {@link DbGate}). It empties the tables of the schema {@code coinledger}.
  */
 class JdbcEventStoreAdapterTest {
 

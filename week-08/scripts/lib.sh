@@ -11,7 +11,7 @@
 # Two independent applications, both on 127.0.0.1 (cleartext HTTP, no authentication, lab only), and one PostgreSQL 16 container:
 #   eventsourced   apps/eventsourced   jar coinledger-eventsourced.jar   port 20801   (memory or jdbc storage)
 #   crud           apps/crud           jar coinledger-crud.jar           port 20802   (memory only)
-#   database       container coinledger-w08-db (Compose project coinledger-w08)       127.0.0.1:20805
+#   database       container phonerush-w02-db (Compose project coinledger-w08)       127.0.0.1:20202
 # Files under .run/ (folder mode 700, files mode 600):
 #   <app>.pid  <app>.log  <app>.lab  <app>.storage  db-password  db-admin-password  results/
 #
@@ -44,9 +44,9 @@ if [ -d "$RUN_DIR" ] && [ ! -L "$RUN_DIR" ]; then chmod 700 "$RUN_DIR" 2>/dev/nu
 
 # The application names. Scenarios and scripts use exactly these two.
 APPS="eventsourced crud"
-DB_PORT="20805"
+DB_PORT="20202"
 COMPOSE_PROJECT="coinledger-w08"
-DB_CONTAINER="coinledger-w08-db"
+DB_CONTAINER="phonerush-w02-db"
 DB_PASSWORD_FILE="$RUN_DIR/db-password"
 DB_ADMIN_PASSWORD_FILE="$RUN_DIR/db-admin-password"
 
@@ -790,7 +790,7 @@ require_app() {
   return 0
 }
 
-# require_db: exit 2 (precondition missing) unless 127.0.0.1:20805 accepts a TCP connection and .run/db-password exists.
+# require_db: exit 2 (precondition missing) unless 127.0.0.1:20202 accepts a TCP connection and .run/db-password exists.
 require_db() {
   if ! port_in_use "$DB_PORT" || [ ! -s "$DB_PASSWORD_FILE" ]; then
     echo "precondition failed: the database is not available (127.0.0.1:$DB_PORT closed or .run/db-password missing). Start it with: bash scripts/db-up.sh" >&2

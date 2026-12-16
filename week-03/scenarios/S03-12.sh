@@ -12,7 +12,7 @@
 #                    waits for the replica set). If the container pocketbank-w03-mongo is not running, the scenario prints
 #                    'SKIPPED: mongo profile not running', records that in its result file, prints NO PASS lines, prints the final line
 #                    'scenario_result=SKIPPED assertions=0 failed=0' and exits with status 0 (run-scenario.sh all lists it as SKIPPED, not PASS).
-#                    Otherwise: Java 21, Docker, Maven, ports 20301/20302/20303 free. The scenario RESTARTS the application with the mongo adapter
+#                    Otherwise: Java 21, Docker, Maven, ports 20301/20202/20303 free. The scenario RESTARTS the application with the mongo adapter
 #                    in lab mode itself and restarts it with --persistence jdbc at the end (also on failure or Ctrl-C).
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-12   or   bash scenarios/S03-12.sh)
 # Commands         : restart_app --lab --persistence mongo ; fixture_reset ;

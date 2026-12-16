@@ -5,7 +5,7 @@
 #                    ledger rows) must leave NO trace: no money gone, no half-written ledger. Customers lose trust the first time
 #                    money disappears into the gap between two writes. All legs must live in ONE transaction.
 # Prerequisites    : The application is already running IN LAB MODE: bash scripts/start.sh --lab
-#                    (the failAt option exists only on POST /lab/transfers). Java 21, Docker, Maven, ports 20301/20302 free.
+#                    (the failAt option exists only on POST /lab/transfers). Java 21, Docker, Maven, ports 20301/20202 free.
 #                    If the application is not reachable or lab mode is off, the scenario prints how to start it and exits with status 2.
 #                    The SQL-invariant assertions (db_invariants) read the PostgreSQL tables, so they need the persistence adapter jdbc or jpa (not mongo).
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-05   or   bash scenarios/S03-05.sh)

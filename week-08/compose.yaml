@@ -21,6 +21,8 @@ name: coinledger-w08
 
 services:
   db:
+    # Retained only for access to pre-consolidation volumes.
+    profiles: ["legacy-postgres"]
     build:
       context: ./db/init
     container_name: coinledger-w08-db

@@ -38,15 +38,15 @@ import com.senior.pocketbank.usecase.TransferRequest;
 /**
  * Adapter test of the jdbc persistence against a REAL PostgreSQL (real transaction rollback, real row locks, real unique
  * constraint). SKIPPED unless the environment variable {@code PB_DB_PASSWORD} is set and the database of
- * {@code scripts/db-up.sh} answers on 127.0.0.1:20605. The password is read from the environment only, never written here.
+ * {@code scripts/db-up.sh} answers on 127.0.0.1:20202. The password is read from the environment only, never written here.
  * It uses the schema {@code pb_clean}, so do not run it while a clean variant serves traffic you care about (it resets the
  * fixture).
  */
 @EnabledIfEnvironmentVariable(named = "PB_DB_PASSWORD", matches = ".+")
 class JdbcAdapterTest {
 
-    private static final String URL = "jdbc:postgresql://127.0.0.1:20605/pocketbank?currentSchema=pb_clean";
-    private static final String USER = "pocketbank_app";
+    private static final String URL = "jdbc:postgresql://127.0.0.1:20202/phonerush?currentSchema=pb_clean";
+    private static final String USER = "pocketbank_w06";
 
     private static JdbcClient jdbc;
     private static TransferMoneyInteractor interactor;
@@ -64,7 +64,7 @@ class JdbcAdapterTest {
         try (Connection connection = dataSource.getConnection()) {
             Assumptions.assumeTrue(connection.isValid(5), "the database does not answer");
         } catch (SQLException e) {
-            Assumptions.assumeTrue(false, "the database on 127.0.0.1:20605 is not reachable: " + e.getSQLState());
+            Assumptions.assumeTrue(false, "the database on 127.0.0.1:20202 is not reachable: " + e.getSQLState());
         }
         jdbc = JdbcClient.create(dataSource);
         new SchemaInitializer(jdbc).afterPropertiesSet();

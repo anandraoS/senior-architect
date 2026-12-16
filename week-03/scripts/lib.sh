@@ -24,9 +24,9 @@ RUN_DIR="$PROJECT_DIR/.run"
 umask 077
 if [ -d "$RUN_DIR" ] && [ ! -L "$RUN_DIR" ]; then chmod 700 "$RUN_DIR" 2>/dev/null || true; fi
 COMPOSE_PROJECT="pocketbank-w03"
-DB_CONTAINER="pocketbank-w03-db"
+DB_CONTAINER="phonerush-w02-db"
 MONGO_CONTAINER="pocketbank-w03-mongo"
-DB_PORT="20302"
+DB_PORT="20202"
 MONGO_PORT="20303"
 APP_PORT_DEFAULT="20301"
 JAR_NAME="pocketbank.jar"
@@ -638,11 +638,10 @@ dc_exec_psql() {
     pocketbank|pocketbank_test) ;;
     *) die "DB_SCHEMA must be one of: pocketbank, pocketbank_test" ;;
   esac
-  if [ "${DB_INTERACTIVE:-0}" = "1" ]; then
-    dc exec db sh -c 'schema="$1"; shift; PGPASSWORD="$PB_DB_PASSWORD" PGOPTIONS="-csearch_path=$schema" exec psql -h db -U pocketbank_app -d pocketbank -X -v ON_ERROR_STOP=1 "$@"' sh "$schema" "$@"
-  else
-    dc exec -T db sh -c 'schema="$1"; shift; PGPASSWORD="$PB_DB_PASSWORD" PGOPTIONS="-csearch_path=$schema" exec psql -h db -U pocketbank_app -d pocketbank -X -v ON_ERROR_STOP=1 "$@"' sh "$schema" "$@"
-  fi
+  local flags=-i
+  if [ "${DB_INTERACTIVE:-0}" = 1 ]; then flags=-it; fi
+  PGPASSWORD="$PB_DB_PASSWORD" docker exec "$flags" -e PGPASSWORD -e "PGOPTIONS=-csearch_path=$schema" \
+    "$DB_CONTAINER" psql -h db -U pocketbank_app -d phonerush -X -v ON_ERROR_STOP=1 "$@"
 }
 
 # db_invariants [SCHEMA]: runs scripts/db.sh invariants (default schema pocketbank); prints PASS/FAIL lines for INV-TOTAL,

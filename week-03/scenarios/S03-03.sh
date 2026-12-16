@@ -6,7 +6,7 @@
 #                    the first: money appears or disappears and the ledger no longer explains the balances. This scenario shows the
 #                    flaw (flawed baseline, lab only) and the three ways it ends correctly: stronger isolation plus retry, and the
 #                    conditional UPDATE that is the default.
-# Prerequisites    : Java 21, Docker, Maven, ports 20301/20302 free. The scenario RESTARTS the application in lab mode itself
+# Prerequisites    : Java 21, Docker, Maven, ports 20301/20202 free. The scenario RESTARTS the application in lab mode itself
 #                    (bash scripts/stop.sh then start.sh --lab) and restarts it in the default mode at the end (also on failure or Ctrl-C).
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-03   or   bash scenarios/S03-03.sh)
 # Commands         : restart_app --lab

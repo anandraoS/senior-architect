@@ -12,7 +12,7 @@
 # There is no --port: the ports are fixed.
 #
 # What it does, in order: validates every option (before anything is built or stopped); for jdbc requires .run/db-password (created
-# by scripts/db-up.sh) and a database answering on 127.0.0.1:20605; builds the variant's jar when it is missing or stale
+# by scripts/db-up.sh) and a database answering on 127.0.0.1:20202; builds the variant's jar when it is missing or stale
 # (ensure_built); stops a running instance of THIS variant; REFUSES to start when the port is in use by a process that is not ours;
 # starts  java -jar variants/V/target/pocketbank-V.jar  with the settings as spring arguments (--server.port, --server.address,
 # --pocketbank.persistence, --pocketbank.lab.enabled); records .run/V.pid, V.log, V.persistence, V.lab; waits at most 60 seconds for

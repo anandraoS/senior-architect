@@ -5,7 +5,7 @@
 #                    accounts. The bank must never create or destroy money: the sum of all balances stays INR 20,000.00, no balance goes
 #                    negative, every transfer has its DEBIT and CREDIT, and the auditor's reconciliation says ok.
 # Prerequisites    : The application is already running in its default mode: bash scripts/start.sh   (lab mode is fine too).
-#                    Java 21 (TransferClient runs from target/classes; the first call may compile), Docker, Maven, ports 20301/20302 free.
+#                    Java 21 (TransferClient runs from target/classes; the first call may compile), Docker, Maven, ports 20301/20202 free.
 #                    If the application is not reachable the scenario prints how to start it and exits with status 2.
 #                    The SQL-invariant assertions (db_invariants) read the PostgreSQL tables, so they need the persistence adapter jdbc or jpa (not mongo).
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-02   or   bash scenarios/S03-02.sh)

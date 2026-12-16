@@ -3,7 +3,7 @@
 #
 # Usage (from week-03):  bash scripts/test.sh [--mongo]
 # The tests need a REAL PostgreSQL (never H2): this script runs 'bash scripts/db-up.sh' first, then exports
-#   POCKETBANK_TEST_JDBC_URL = jdbc:postgresql://127.0.0.1:20302/pocketbank?currentSchema=pocketbank_test   (a fixed value)
+#   POCKETBANK_TEST_JDBC_URL = jdbc:postgresql://127.0.0.1:20202/phonerush?currentSchema=pocketbank_test   (a fixed value)
 #   PB_DB_PASSWORD           = the generated application password (environment only, never a command line)
 # and nothing else: every other POCKETBANK_*, SPRING_*, SERVER_*, MANAGEMENT_* and PB_* variable is removed from the environment
 # first, because Spring reads the process environment (relaxed binding) and a leftover value from .env, a start.sh experiment or
@@ -44,7 +44,7 @@ fi
 for _prefix in POCKETBANK_ SERVER_ SPRING_ MANAGEMENT_ PB_; do
   for _v in $(compgen -A export "$_prefix" || true); do unset "$_v"; done
 done
-export POCKETBANK_TEST_JDBC_URL="jdbc:postgresql://127.0.0.1:20302/pocketbank?currentSchema=pocketbank_test"
+export POCKETBANK_TEST_JDBC_URL="jdbc:postgresql://127.0.0.1:20202/phonerush?currentSchema=pocketbank_test"
 export PB_DB_PASSWORD="$TEST_PASSWORD"
 unset TEST_PASSWORD
 if [ "$WITH_MONGO" = "true" ]; then

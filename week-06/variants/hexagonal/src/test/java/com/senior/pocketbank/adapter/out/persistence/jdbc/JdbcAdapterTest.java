@@ -53,14 +53,14 @@ import org.springframework.jdbc.datasource.DriverManagerDataSource;
  * Adapter test of the JDBC persistence adapters against a REAL PostgreSQL, wired like the composition root wires them
  * (the real services, the real {@code SpringTransactionExecutor}, both decorators). It is SKIPPED unless the environment
  * variable {@code PB_DB_PASSWORD} is set (the password is read from the environment only and never written anywhere) AND
- * the database on 127.0.0.1:20605 answers. It works on the schema {@code pb_hexagonal} and RESETS it: do not run it while
+ * the database on 127.0.0.1:20202 answers. It works on the schema {@code pb_hexagonal} and RESETS it: do not run it while
  * a hexagonal instance is in use against the same schema. GENERATED / NOT EXECUTED.
  */
 @EnabledIfEnvironmentVariable(named = "PB_DB_PASSWORD", matches = ".+")
 class JdbcAdapterTest {
 
-    private static final String URL = "jdbc:postgresql://127.0.0.1:20605/pocketbank?currentSchema=pb_hexagonal";
-    private static final String USER = "pocketbank_app";
+    private static final String URL = "jdbc:postgresql://127.0.0.1:20202/phonerush?currentSchema=pb_hexagonal";
+    private static final String USER = "pocketbank_w06";
 
     private static DataSource dataSource;
 
@@ -83,7 +83,7 @@ class JdbcAdapterTest {
         } catch (SQLException e) {
             answers = false;
         }
-        Assumptions.assumeTrue(answers, "no PostgreSQL answers on 127.0.0.1:20605 with the configured password");
+        Assumptions.assumeTrue(answers, "no PostgreSQL answers on 127.0.0.1:20202 with the configured password");
         dataSource = ds;
     }
 

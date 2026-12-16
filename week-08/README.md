@@ -1,3 +1,9 @@
+> **Shared local PostgreSQL 16** — Use `bash scripts/db-up.sh`. Week 02 hosts `phonerush` at `127.0.0.1:20202`.
+> Each week uses its own schemas and login. Start Week 02 first when using sparse clones on a new machine.
+> Older standalone database ports and volume instructions below are superseded. Stop the shared server only after all apps stop.
+> Weeks 02 and 03 reset only their own PostgreSQL schemas. Week 03 MongoDB data is retained.
+> JDBC tests in Weeks 06 and 08 can erase their own lab data.
+
 # Week 08 - CoinLedger Event-Sourced Loyalty Wallet Lab: immutable events, CQRS, a projector with a checkpoint, and a deliberately flawed CRUD ledger
 
 Verified locally on Apple Silicon with Java 21 and PostgreSQL 16. All 480 Maven tests passed with database coverage enabled, and all 12 lab scenarios passed with 688 assertions. Some sections retain the original predictions and estimates.

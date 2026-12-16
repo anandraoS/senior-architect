@@ -14,7 +14,7 @@
 #                    and three 200 replays, eight parallel redeems never overdraw and leave contiguous versions; (4) POST /lab/reset empties the
 #                    tables and restarts the position at 1.
 # Preconditions    : Java 21 and curl on PATH; the eventsourced jar built (bash scripts/build.sh eventsourced); the database up (bash scripts/db-up.sh:
-#                    127.0.0.1:20805 accepts connections and .run/db-password exists) or the scenario exits with status 2; port 20801 free (a
+#                    127.0.0.1:20202 accepts connections and .run/db-password exists) or the scenario exits with status 2; port 20801 free (a
 #                    running instance is stopped first). The scenario starts the app itself (start_app eventsourced --storage jdbc, always --lab),
 #                    restarts it once, and stops it in its EXIT trap. The database container is never touched. The password is read by start.sh
 #                    from .run/db-password and reaches the JVM only through the environment; this scenario never reads, prints or passes it.

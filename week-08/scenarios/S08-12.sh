@@ -39,7 +39,7 @@
 #                    notanumber-snap; 04 coinledger.projection.poll-ms=31415926; 05 coinledger.projection.batch=notanumber-batch; 06
 #                    server.address=203.0.113.9; 07 storage jdbc without CL_DB_PASSWORD (names CL_DB_PASSWORD; the default URL must not be echoed);
 #                    08 jdbc with the URL jdbc:postgresql://203.0.113.9:5432/coinledger (coinledger.db.url; 203.0.113.9 must not appear); 09 jdbc
-#                    with jdbc:mysql://127.0.0.1:3306/coinledger; 10 jdbc with jdbc:postgresql://uinfo-marker@127.0.0.1:20805/coinledger (user
+#                    with jdbc:mysql://127.0.0.1:3306/coinledger; 10 jdbc with jdbc:postgresql://uinfo-marker@127.0.0.1:20202/coinledger (user
 #                    info; uinfo-marker must not appear).
 #                    Lab off (8): eventsourced without --lab: /actuator/health answers 200 (1); GET /lab/info answers 404 (1) with error not_found
 #                    (1); POST /lab/reset with the header answers 404 (1); POST /lab/reset without the header answers 404 (1); GET /lab/info with
@@ -215,10 +215,10 @@ status=0
   refuse_case "04 poll interval (out of range)" no 'coinledger\.projection\.poll-ms' '31415926' --coinledger.projection.poll-ms=31415926
   refuse_case "05 batch size (not a number)" no 'coinledger\.projection\.batch' 'notanumber-batch' --coinledger.projection.batch=notanumber-batch
   refuse_case "06 server.address (not loopback)" no 'server\.address' '203\.0\.113\.9' --server.address=203.0.113.9
-  refuse_case "07 jdbc without CL_DB_PASSWORD" no 'CL_DB_PASSWORD' 'jdbc:postgresql://127\.0\.0\.1:20805' --coinledger.storage=jdbc
+  refuse_case "07 jdbc without CL_DB_PASSWORD" no 'CL_DB_PASSWORD' 'jdbc:postgresql://127\.0\.0\.1:20202' --coinledger.storage=jdbc
   refuse_case "08 jdbc URL not on loopback" yes 'coinledger\.db\.url' '203\.0\.113\.9' --coinledger.storage=jdbc --coinledger.db.url=jdbc:postgresql://203.0.113.9:5432/coinledger
   refuse_case "09 jdbc URL of another database kind" yes 'coinledger\.db\.url' 'jdbc:mysql' --coinledger.storage=jdbc --coinledger.db.url=jdbc:mysql://127.0.0.1:3306/coinledger
-  refuse_case "10 jdbc URL with user info" yes 'coinledger\.db\.url' 'uinfo-marker' --coinledger.storage=jdbc --coinledger.db.url=jdbc:postgresql://uinfo-marker@127.0.0.1:20805/coinledger
+  refuse_case "10 jdbc URL with user info" yes 'coinledger\.db\.url' 'uinfo-marker' --coinledger.storage=jdbc --coinledger.db.url=jdbc:postgresql://uinfo-marker@127.0.0.1:20202/coinledger
 
   echo
   echo "-- step 3: lab disabled (the default), eventsourced and crud --"

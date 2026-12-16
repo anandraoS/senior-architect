@@ -18,7 +18,7 @@ public final class DbTestSupport {
     public static final String URL_ENV = "POCKETBANK_TEST_JDBC_URL";
     public static final String PASSWORD_ENV = "PB_DB_PASSWORD";
     public static final String DEFAULT_URL =
-            "jdbc:postgresql://127.0.0.1:20302/pocketbank?currentSchema=pocketbank_test";
+            "jdbc:postgresql://127.0.0.1:20202/phonerush?currentSchema=pocketbank_test";
     public static final String USERNAME = "pocketbank_app";
 
     private static final String HINT =

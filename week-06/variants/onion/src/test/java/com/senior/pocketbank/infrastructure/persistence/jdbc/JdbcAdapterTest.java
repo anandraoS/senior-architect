@@ -47,16 +47,16 @@ import com.senior.pocketbank.core.service.TransferDomainService;
 import com.senior.pocketbank.infrastructure.config.SpringUnitOfWork;
 
 /**
- * Adapter test of the JDBC persistence against a real PostgreSQL (schema {@code pb_onion}, role {@code pocketbank_app}).
- * Skipped unless the environment variable {@code PB_DB_PASSWORD} is set AND the database answers on 127.0.0.1:20605. The
+ * Adapter test of the JDBC persistence against a real PostgreSQL (schema {@code pb_onion}, role {@code pocketbank_w06}).
+ * Skipped unless the environment variable {@code PB_DB_PASSWORD} is set AND the database answers on 127.0.0.1:20202. The
  * password is read from the environment only. It proves what the memory adapter can only imitate: a REAL rollback, the
  * ascending row-lock order, and the translation of a unique-key violation into a replay under concurrency.
  */
 @EnabledIfEnvironmentVariable(named = "PB_DB_PASSWORD", matches = ".+")
 class JdbcAdapterTest {
 
-    private static final String URL = "jdbc:postgresql://127.0.0.1:20605/pocketbank?currentSchema=pb_onion";
-    private static final String USER = "pocketbank_app";
+    private static final String URL = "jdbc:postgresql://127.0.0.1:20202/phonerush?currentSchema=pb_onion";
+    private static final String USER = "pocketbank_w06";
     private static final int THREADS = 20;
 
     private static DriverManagerDataSource dataSource;
@@ -80,7 +80,7 @@ class JdbcAdapterTest {
         } catch (SQLException e) {
             reachable = false;
         }
-        assumeTrue(reachable, "no PostgreSQL answers on 127.0.0.1:20605 with the given password: JDBC adapter tests skipped");
+        assumeTrue(reachable, "no PostgreSQL answers on 127.0.0.1:20202 with the given password: JDBC adapter tests skipped");
     }
 
     @BeforeEach

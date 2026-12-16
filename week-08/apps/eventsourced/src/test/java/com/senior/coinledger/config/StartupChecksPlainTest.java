@@ -15,7 +15,7 @@ import org.junit.jupiter.api.Test;
  */
 class StartupChecksPlainTest {
 
-    private static final String URL = "jdbc:postgresql://127.0.0.1:20805/coinledger?currentSchema=coinledger";
+    private static final String URL = "jdbc:postgresql://127.0.0.1:20202/phonerush?currentSchema=coinledger";
     private static final String ADDRESS = "127.0.0.1";
     /** A random marker built per run (no credential-like literal in the source); it only has to be non-blank and findable. */
     private static final String FAKE_PASSWORD = "marker-" + UUID.randomUUID();
@@ -115,9 +115,9 @@ class StartupChecksPlainTest {
     @Test
     void jdbcModeAcceptsLoopbackUrlsWithHarmlessParameters() {
         String[] good = {
-            "jdbc:postgresql://127.0.0.1:20805/coinledger", "jdbc:postgresql://localhost:20805/coinledger",
+            "jdbc:postgresql://127.0.0.1:20202/coinledger", "jdbc:postgresql://localhost:20202/coinledger",
             "jdbc:postgresql://LOCALHOST:1/db", "jdbc:postgresql://127.0.0.1:65535/db",
-            "jdbc:postgresql://127.0.0.1:20805/coinledger?currentSchema=coinledger",
+            "jdbc:postgresql://127.0.0.1:20202/phonerush?currentSchema=coinledger",
             "jdbc:postgresql://127.0.0.1:5432/my_db-1.x?ssl=false&currentSchema=coinledger"
         };
         for (String url : good) {

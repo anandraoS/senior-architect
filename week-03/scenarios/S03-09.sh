@@ -6,7 +6,7 @@
 #                    connection budget. The plan tells you before the incident: "Seq Scan" on a big table for a selective predicate is the
 #                    warning sign. This scenario seeds two identical tables (100000 rows, 1000 accounts), one with the index.
 # Prerequisites    : The application is already running IN LAB MODE with the jdbc or jpa adapter: bash scripts/start.sh --lab
-#                    (for GET /lab/statement). Java 21, Docker, ports 20301/20302 free. If the application is not reachable, lab mode is off
+#                    (for GET /lab/statement). Java 21, Docker, ports 20301/20202 free. If the application is not reachable, lab mode is off
 #                    or the adapter is mongo, the scenario prints how to start it and exits with status 2.
 # Working directory: week-03   (run: bash scripts/run-scenario.sh S03-09   or   bash scenarios/S03-09.sh)
 # Commands         : bash scripts/seed-plan-lab.sh     (tables plan_entries_noidx and plan_entries_idx, ANALYZE)
