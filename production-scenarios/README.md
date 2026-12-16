@@ -4,6 +4,24 @@
 
 [Start with the incident guide](INCIDENT-GUIDE.md) · [Dynatrace, JVM, SQL and Grafana walkthrough](MONITORING.md)
 
+## Grafana and Prometheus
+
+Open [Production incidents in Grafana](http://127.0.0.1:3000/d/production-incidents/production-incidents-c2b7-72-rehearsals?var-scenario=29) and choose a scenario. The first row reports whether the fault appeared and the final five probes were clear. Compare the three measurements and the affected counts. The two live graphs use the selected time range. To see an older incident, set an absolute range from **Run started** through the next two minutes. The phase cards retain the latest capture while the exporter runs.
+
+From the index branch with the existing Kafka stack configured, start monitoring before running the labs.
+
+```bash
+mkdir -p production-scenarios/.run
+docker compose -f infrastructure/kafka/compose.yaml up -d incident-metrics prometheus grafana
+docker compose -f infrastructure/kafka/compose.yaml kill -s HUP prometheus
+bash week-02/scripts/db-up.sh
+python3 production-scenarios/run-all.py
+sleep 3
+python3 production-scenarios/verify-grafana.py --history
+```
+
+The history check uses the capture timestamps. Omit `--history` to check retained snapshots later. To watch one new incident, select its ID in Grafana and run `bash production-scenarios/run.sh 29`. The exporter reads both individual and batch lab samples.
+
 ## Review the recorded incidents
 
 From the repository root on the index branch, open the local recording with `open production-scenarios/.run/dashboard.html`. Select an incident or use the arrows. The three cards preserve the healthy state, an affected probe and the restored state. Click the chart or use the probe slider to inspect the transition.
