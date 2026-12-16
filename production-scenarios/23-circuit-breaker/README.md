@@ -1,6 +1,6 @@
 # 23 · Circuit opens and callers fail fast
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](Scenario.java) · [Manager checklist](../INCIDENT-GUIDE.md) · [Monitoring commands](../MONITORING.md)
 
 **Customer report** — Response times suddenly look better while errors rise.
 

@@ -1,6 +1,6 @@
 # 23 · Circuit opens and callers fail fast
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-23-circuit-breaker/production-scenarios/23-circuit-breaker/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-23-circuit-breaker/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-23-circuit-breaker/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-23-circuit-breaker/production-scenarios/23-circuit-breaker/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-23-circuit-breaker/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-23-circuit-breaker/production-scenarios/MONITORING.md)
 
 **Customer report** — Response times suddenly look better while errors rise.
 
