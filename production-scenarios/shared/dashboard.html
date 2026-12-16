@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Incident rehearsal</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1200px;background:#101929;color:#ecf3ff;font:16px/1.55 system-ui}h1{margin:.3em 0;font-size:clamp(24px,4vw,44px)}small,p{color:#a8bbd5}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px}article,figure{background:#19273b;border:1px solid #354862;border-radius:12px;padding:18px;margin:8px 0}b{display:block;font-size:27px}strong{color:#65dccc}table{width:100%;font-variant-numeric:tabular-nums;text-align:left;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #354862}canvas{width:100%;height:200px}div{overflow:auto}pre{white-space:pre-wrap;color:#a9eee0}footer{color:#b3c4d9}span{padding-right:18px}
+</style>
+<small>INCIDENT REHEARSAL / JAVA 21</small><h1 id="name"></h1><strong id="phase"></strong>
+<section id="stats"></section>
+<figure><span style="color:#83baff">Baseline</span><span style="color:#ffac79">Incident</span><span style="color:#65dccc">Recovery</span>
+<canvas width="1500" height="300"></canvas><small id="scale"></small></figure>
+<div><table><thead><tr><th>Phase</th><th>Probes</th><th>Non-2xx</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th><th>Max ms</th></tr></thead><tbody></tbody></table></div>
+<h3>Latest evidence</h3><pre></pre>
+<footer>Probe duration includes the entire exercise. Status is the lab outcome. CPU is process time during a probe relative to one core. Small samples make p99 close to the maximum. A successful status can still hide incorrect results.</footer>
+<script>
+const el=s=>document.querySelector(s), colors={baseline:'#83baff',incident:'#ffac79',recovery:'#65dccc'};
+async function refresh(){
+ try{
+ const [head,...lines]=(await (await fetch('/samples')).text()).trim().split('\n');
+ const [name,phase,pid]=head.split('\t');
+ el('#name').textContent=name.replaceAll('-',' ');el('#phase').textContent=phase.toUpperCase()+' · PID '+pid;
+ const rows=lines.map(s=>s.split('\t')), last=rows.at(-1); if(!last)return;
+ el('#stats').replaceChildren();
+ for(const [label,value] of [['Probe duration',last[4]+' ms'],['CPU · one core',last[5]+'%'],['Heap used',last[6]+' MiB'],['JVM threads',last[7]]]){
+ let box=document.createElement('article'),num=document.createElement('b');num.textContent=value;box.append(label,num);el('#stats').append(box)}
+ let max=Math.max(1,...rows.map(r=>+r[4])), c=el('canvas').getContext('2d');c.clearRect(0,0,1500,300);
+ for(let r of rows){c.fillStyle=colors[r[1]];let h=Math.max(3,285*r[4]/max);c.fillRect((Date.parse(r[0])-Date.parse(rows[0][0]))/58000*1490,300-h,4,h)}
+ el('#scale').textContent='Elapsed time → 58 s · vertical scale 0 to '+max+' ms';
+ el('tbody').replaceChildren();
+ for(let k of Object.keys(colors)){
+ let subset=rows.filter(r=>r[1]===k),v=subset.map(r=>+r[4]).sort((a,b)=>a-b);if(!v.length)continue;
+ let tr=el('tbody').insertRow();for(let x of [k,v.length,subset.filter(r=>r[3]>=300).length,...[.5,.95,.99,1].map(q=>v[Math.ceil(v.length*q)-1])])tr.insertCell().textContent=x;
+ }
+ el('pre').textContent=rows.slice(-6).map(r=>r[0].slice(11,23)+'  '+r[3]+'  '+r[8]).join('\n');
+ }catch(e){el('#phase').textContent='Disconnected · last samples retained'}
+ finally{setTimeout(refresh,1000)}
+}refresh()
+</script></html>
