@@ -147,6 +147,7 @@ public final class Exercises {
     public static void main(String[] args) throws Exception {
         if (args[0].equals("test")) {
             for (int i = 1; i <= 9; i++) exercise(i);
+            RegressionChecks.run();
         } else exercise(Integer.parseInt(args[0]));
     }
 }

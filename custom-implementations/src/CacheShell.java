@@ -32,7 +32,15 @@ public final class CacheShell {
     }
 
     public static void main(String[] args) throws Exception {
-        int capacity = args.length == 0 ? 3 : Integer.parseInt(args[0]);
+        int capacity;
+        try {
+            capacity = args.length == 0 ? 3 : Integer.parseInt(args[0]);
+            if (args.length > 1 || capacity < 1) throw new NumberFormatException();
+        } catch (NumberFormatException invalid) {
+            System.err.println("Cache capacity must be one integer from 1 to 2147483647.");
+            System.exit(2);
+            return;
+        }
         var cache = new CustomCache(capacity);
         var reader = new BufferedReader(new InputStreamReader(System.in));
         System.out.println("Local cache, capacity " + capacity + " entries");
