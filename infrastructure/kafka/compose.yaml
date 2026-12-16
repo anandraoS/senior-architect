@@ -44,6 +44,21 @@ services:
     depends_on: [kafka]
     volumes:
       - ./topics.txt:/app/topics.txt:ro
+  incident-metrics:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /lab
+    command: ["node", "exporter.js"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      LAB_BIND: "0.0.0.0"
+    volumes:
+      - ../../production-scenarios/exporter.js:/lab/exporter.js:ro
+      - ../../production-scenarios/shared/faults.js:/lab/shared/faults.js:ro
+      - ../../production-scenarios/shared/signals.js:/lab/shared/signals.js:ro
+      - ../../production-scenarios/.run:/lab/.run:ro
   prometheus:
     image: prom/prometheus:v3.8.1
     restart: unless-stopped
