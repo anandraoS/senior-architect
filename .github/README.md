@@ -1,6 +1,6 @@
 # 25 · Cache evictions cause repeated slow reads
 
-[All 36 incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-25-cache-thrash/production-scenarios/25-cache-thrash/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-25-cache-thrash/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-25-cache-thrash/production-scenarios/MONITORING.md)
+[All incidents](https://github.com/anandraoS/senior-architect/tree/codex/production-scenarios/production-scenarios) · [Implementation](https://github.com/anandraoS/senior-architect/blob/codex/incident-25-cache-thrash/production-scenarios/25-cache-thrash/Scenario.java) · [Manager checklist](https://github.com/anandraoS/senior-architect/blob/codex/incident-25-cache-thrash/production-scenarios/INCIDENT-GUIDE.md) · [Monitoring commands](https://github.com/anandraoS/senior-architect/blob/codex/incident-25-cache-thrash/production-scenarios/MONITORING.md)
 
 **Customer report** — The same catalogue pages reload on every visit.
 
